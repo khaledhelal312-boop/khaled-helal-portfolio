@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090c0f">
+  <meta name="description" content="Khaled Helal — Architect and Landscape Architect, specializing in landscape design. From Egypt, now based in Saudi Arabia.">
+  <title>Khaled Helal — Architect &amp; Landscape Architect</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #f5f3ed;
+      --paper-light: #fbfaf6;
+      --ink: #20241e;
+      --muted: #72766b;
+      --olive: #526046;
+      --olive-deep: #3d4935;
+      --sage: #cbd1bd;
+      --line: #dcded4;
+      --clay: #b98265;
+      --font: "DM Sans", "IBM Plex Sans Arabic", sans-serif;
+      --display: "Manrope", "IBM Plex Sans Arabic", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; color: var(--ink); background: var(--paper); font-family: var(--font); -webkit-font-smoothing: antialiased; }
+    body[dir="rtl"] { font-family: "IBM Plex Sans Arabic", sans-serif; }
+    a { color: inherit; text-decoration: none; }
+    button, input, textarea { font: inherit; }
+    .wrap { width: min(1160px, calc(100% - 64px)); margin-inline: auto; }
+    .topbar { height: 78px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--line); }
+    .brand { display: flex; gap: 12px; align-items: center; font: 700 14px var(--display); letter-spacing: -.03em; }
+    .brand-mark { width: 31px; height: 31px; display: grid; place-items: center; color: var(--paper-light); background: var(--olive); border-radius: 50% 50% 50% 8px; font-size: 12px; }
+    .nav { display: flex; align-items: center; gap: 32px; color: #555a50; font-size: 12px; }
+    .nav a:hover { color: var(--olive); }
+    .lang { border: 1px solid var(--line); background: transparent; color: var(--ink); padding: 8px 12px; border-radius: 99px; cursor: pointer; font-size: 11px; }
+    .hero { min-height: 610px; display: grid; grid-template-columns: .88fr 1.12fr; gap: 64px; align-items: center; padding-block: 58px 72px; }
+    .eyebrow { display: flex; align-items: center; gap: 10px; color: var(--olive); font-size: 10px; font-weight: 700; letter-spacing: .17em; text-transform: uppercase; }
+    .eyebrow::before { content: ""; height: 1px; width: 25px; background: var(--olive); }
+    h1,h2,h3,p { margin-top: 0; }
+    h1 { font: 500 clamp(43px, 5.2vw, 70px)/1.02 var(--display); letter-spacing: -.065em; margin: 24px 0 20px; }
+    h1 em { color: var(--olive); font-style: normal; }
+    .hero-copy { color: #666b60; max-width: 430px; font-size: 14px; line-height: 1.85; }
+    .hero-ctas { display: flex; gap: 12px; align-items: center; margin-top: 30px; }
+    .btn { display: inline-flex; gap: 10px; align-items: center; justify-content: center; min-height: 45px; padding: 0 18px; border-radius: 3px; font-size: 11px; font-weight: 600; transition: .2s ease; }
+    .btn-primary { color: white; background: var(--olive); }
+    .btn-primary:hover { background: var(--olive-deep); transform: translateY(-1px); }
+    .btn-quiet { color: var(--ink); border: 1px solid var(--line); background: transparent; }
+    .btn-quiet:hover { border-color: var(--olive); }
+    .arrow { font-size: 15px; }
+    .hero-meta { display: flex; gap: 26px; margin-top: 45px; padding-top: 18px; border-top: 1px solid var(--line); }
+    .meta-item { color: var(--muted); font-size: 10px; line-height: 1.6; }
+    .meta-item strong { display: block; color: var(--ink); font-size: 11px; font-weight: 600; }
+    .hero-art { position: relative; height: 465px; overflow: hidden; background: #e0e4d8; }
+    .hero-art svg { width: 100%; height: 100%; display: block; }
+    .art-note { position: absolute; bottom: 17px; left: 17px; background: rgba(251,250,246,.94); padding: 10px 13px; color: var(--muted); font-size: 9px; letter-spacing: .02em; }
+    .art-note strong { display: block; color: var(--ink); font-size: 10px; font-weight: 600; margin-bottom: 2px; }
+    .section-head { display: flex; align-items: end; justify-content: space-between; margin-bottom: 26px; }
+    .section-head h2 { font: 500 33px/1.1 var(--display); letter-spacing: -.05em; margin: 13px 0 0; }
+    .section-head p { color: var(--muted); font-size: 11px; margin: 0 0 2px; }
+    .work { padding: 76px 0 88px; background: var(--paper-light); }
+    .projects { display: grid; grid-template-columns: 1fr 1fr; gap: 42px 24px; }
+    .project { min-width: 0; }
+    .project-visual { height: 280px; overflow: hidden; position: relative; background: var(--sage); }
+    .project-visual svg { display: block; width: 100%; height: 100%; transition: transform .45s ease; }
+    .project:hover .project-visual svg { transform: scale(1.025); }
+    .visual-tag { position: absolute; top: 13px; left: 13px; color: var(--olive-deep); background: rgba(251,250,246,.9); padding: 7px 9px; font-size: 8px; letter-spacing: .09em; text-transform: uppercase; }
+    .project-info { display: flex; justify-content: space-between; gap: 18px; padding-top: 14px; }
+    .project-info h3 { font: 600 16px var(--display); letter-spacing: -.03em; margin: 0 0 5px; }
+    .project-info p { color: var(--muted); font-size: 10px; line-height: 1.6; margin: 0; }
+    .project-no { color: #9a9e92; font-size: 10px; }
+    .about { display: grid; grid-template-columns: .8fr 1.2fr; gap: 100px; padding-block: 94px; }
+    .about h2 { font: 500 38px/1.08 var(--display); letter-spacing: -.055em; margin: 15px 0 0; }
+    .about-text { max-width: 610px; color: #63685e; font-size: 13px; line-height: 1.9; }
+    .about-text p { margin-bottom: 16px; }
+    .strengths { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 27px; }
+    .strength { border-top: 1px solid var(--line); padding-top: 13px; }
+    .strength b { display: block; color: var(--ink); font-size: 11px; margin-bottom: 5px; }
+    .strength span { color: var(--muted); font-size: 9px; line-height: 1.55; }
+    .contact { background: var(--olive-deep); color: var(--paper-light); padding: 72px 0 54px; }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; }
+    .contact .eyebrow { color: var(--sage); }
+    .contact .eyebrow::before { background: var(--sage); }
+    .contact h2 { font: 500 43px/1.08 var(--display); letter-spacing: -.055em; max-width: 430px; margin: 18px 0 14px; }
+    .contact-copy { color: #c1c8b8; font-size: 12px; line-height: 1.8; max-width: 360px; }
+    .contact-links { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 23px; }
+    .contact-links a { border: 1px solid rgba(255,255,255,.23); padding: 10px 13px; font-size: 10px; color: #f6f5ef; }
+    .contact-links a:hover { background: rgba(255,255,255,.1); }
+    .contact-form { display: grid; grid-template-columns: 1fr 1fr; gap: 13px; align-content: center; }
+    .contact-form label { display: block; color: #c1c8b8; font-size: 9px; margin-bottom: 6px; }
+    .contact-form .full { grid-column: 1 / -1; }
+    .contact-form input,.contact-form textarea { width: 100%; color: white; background: transparent; border: 1px solid rgba(255,255,255,.23); border-radius: 0; padding: 11px; outline: 0; font-size: 11px; }
+    .contact-form input:focus,.contact-form textarea:focus { border-color: var(--sage); }
+    .contact-form textarea { min-height: 76px; resize: vertical; }
+    .contact-form input::placeholder,.contact-form textarea::placeholder { color: #a8b09f; }
+    .contact-form button { width: fit-content; border: 0; cursor: pointer; margin-top: 2px; }
+    footer { display: flex; justify-content: space-between; border-top: 1px solid rgba(255,255,255,.2); margin-top: 48px; padding-top: 18px; color: #aeb7a4; font-size: 9px; }
+    [dir="rtl"] .eyebrow { letter-spacing: 0; }
+    [dir="rtl"] .eyebrow::before { order: 1; }
+    [dir="rtl"] .visual-tag { left: auto; right: 13px; }
+    [dir="rtl"] .art-note { left: auto; right: 17px; }
+    [dir="rtl"] .section-head { text-align: right; }
+    [dir="rtl"] h1,[dir="rtl"] h2,[dir="rtl"] h3 { letter-spacing: 0; }
+    [dir="rtl"] .contact-form button { justify-self: start; }
+    @media(max-width: 800px) {
+      .wrap { width: min(100% - 38px, 620px); }
+      .nav { gap: 15px; }
+      .nav a { display: none; }
+      .hero { grid-template-columns: 1fr; gap: 34px; padding-top: 50px; min-height: auto; }
+      .hero-art { height: 390px; }
+      .hero-meta { margin-top: 31px; }
+      .about { grid-template-columns: 1fr; gap: 28px; padding-block: 70px; }
+      .contact-grid { grid-template-columns: 1fr; gap: 35px; }
+    }
+    @media(max-width: 540px) {
+      .wrap { width: calc(100% - 32px); }
+      .topbar { height: 66px; }
+      .hero { padding-block: 42px 54px; }
+      .hero-art { height: 300px; }
+      .hero-ctas { flex-wrap: wrap; }
+      .hero-meta { gap: 14px; justify-content: space-between; }
+      .work { padding: 58px 0; }
+      .section-head { display: block; }
+      .section-head p { margin-top: 10px; }
+      .projects { grid-template-columns: 1fr; gap: 30px; }
+      .project-visual { height: 240px; }
+      .strengths { grid-template-columns: 1fr; gap: 15px; }
+      .contact { padding-top: 58px; }
+      .contact-form { grid-template-columns: 1fr; }
+      .contact-form .full { grid-column: auto; }
+      footer { gap: 15px; flex-direction: column; }
+    }
+  </style>
+<style>:root{--paper:#eeede4;--paper-light:#fbfaf6;--ink:#202720;--muted:#74796d;--olive:#183a33;--olive-deep:#244a40;--sage:#d1dc8f;--line:#d6d7cc;--clay:#bd7455;--font:'DM Sans','IBM Plex Sans Arabic',sans-serif;--display:'Manrope','IBM Plex Sans Arabic',sans-serif}
+body{background:var(--paper);color:var(--ink)}
+.topbar{width:100%;max-width:none;height:76px;padding-inline:max(calc((100% - 1160px)/2),32px);background:var(--olive);color:white;border:0;position:relative}
+.brand{color:white}.brand-mark{background:var(--sage);color:var(--olive)}.nav{color:#d2d8cb}.nav a:hover{color:var(--sage)}.lang{color:white;border-color:#ffffff55}
+.hero{width:100%;max-width:none;min-height:680px;padding:90px max(calc((100% - 1160px)/2),32px);background:var(--olive);color:white;grid-template-columns:.88fr 1.12fr;gap:56px;position:relative;overflow:hidden}
+.hero:before{content:'KH';position:absolute;right:2%;top:7%;font:800 clamp(150px,23vw,310px)/1 'Manrope',sans-serif;letter-spacing:-.11em;color:#fff;opacity:.035;pointer-events:none}
+.hero>div{position:relative;z-index:1}.eyebrow{color:var(--sage);font-size:10px;letter-spacing:.1em}.eyebrow:before{background:currentColor}h1{font-size:clamp(48px,6vw,79px);line-height:.99;color:white}h1 em{color:var(--sage)}.hero-copy{max-width:420px;color:#c8d1c8;font-size:14px}
+.btn-primary{background:var(--sage);color:var(--olive)}.btn-primary:hover{background:#e0e8ae}.btn-quiet{color:white;border-color:#ffffff55}.btn{border-radius:0}.hero-meta{border-color:#ffffff40}.meta-item{color:#bdc8bf}.meta-item strong{color:white}
+.hero-art{height:460px;background:#d9dfd1}.art-note{background:var(--paper-light);color:var(--muted);padding:12px 15px}.art-note strong{color:var(--ink)}
+.work{padding:96px 0 105px;background:var(--paper-light)}.section-head{margin-bottom:36px}.section-head h2{font-size:clamp(34px,4vw,48px)}.section-head p{max-width:320px;font-size:12px;line-height:1.7;color:var(--muted)}
+.projects{grid-template-columns:1.12fr .88fr;gap:54px 26px}.project:nth-child(2),.project:nth-child(4){padding-top:68px}.project-visual{height:310px;background:#d4dacb}.project:nth-child(even) .project-visual{height:260px}.visual-tag{background:var(--paper-light);color:var(--olive);font-size:9px;letter-spacing:.04em;text-transform:none}.project-info h3{font-size:17px}.project-info p{font-size:11px;line-height:1.65}.project-no{font:500 12px 'Manrope',sans-serif;color:var(--clay)}
+.about{gap:80px;padding-block:90px}.about h2{font-size:clamp(34px,4vw,46px)}.about-text{font-size:14px}.strength{border-color:var(--line)}.strength b{font-size:12px;color:var(--olive)}.strength span{font-size:10px;line-height:1.6}
+.contact{background:var(--sage);color:var(--ink);padding:70px 0 35px}.contact .eyebrow,.contact .eyebrow:before{color:var(--olive);background:var(--olive)}.contact h2{font-size:clamp(38px,5vw,58px);max-width:560px}.contact-copy{color:#4b5848}.contact-links a{border-color:#244a4060;color:var(--olive);font-size:11px;padding:12px 15px}.contact-links a:hover{background:#ffffff70}.contact-form label{color:#4b5848}.contact-form input,.contact-form textarea{color:var(--ink);border-color:#244a4060}.contact-form input::placeholder,.contact-form textarea::placeholder{color:#66715f}.contact-form input:focus,.contact-form textarea:focus{border-color:var(--olive)}.contact-form button{background:var(--olive);color:white}
+.contact footer{border-color:#244a4040;color:#52634f;margin-top:48px}
+[dir=rtl] .topbar{direction:rtl}[dir=rtl] .hero:before{right:auto;left:2%}[dir=rtl] .visual-tag{left:auto;right:13px}
+@media(max-width:800px){.topbar{padding-inline:22px}.hero{padding:62px 22px 65px;grid-template-columns:1fr;gap:34px}.hero-art{height:380px}.project:nth-child(2),.project:nth-child(4){padding-top:35px}}
+@media(max-width:540px){.topbar{height:66px;padding-inline:16px}.hero{padding:48px 16px 52px;min-height:auto}.hero-art{height:285px}.hero-meta{gap:14px;justify-content:space-between}.work{padding:62px 0}.projects{grid-template-columns:1fr;gap:31px}.project:nth-child(n){padding-top:0}.project-visual,.project:nth-child(n) .project-visual{height:245px}.about{padding-block:62px;gap:27px}.strengths{grid-template-columns:1fr;gap:14px}.contact{padding-top:54px}.contact-form{grid-template-columns:1fr}.contact-form .full{grid-column:auto}.contact footer{gap:14px;flex-direction:column}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}:focus-visible{outline:3px solid var(--clay);outline-offset:3px}</style><style>.behance-projects{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.project-card{min-height:218px;padding:22px 23px 19px;display:flex;flex-direction:column;background:#eef0e7;border-top:3px solid var(--olive);color:var(--ink);transition:background .2s,transform .2s}
+.project-card:nth-child(3n+2){background:#e5e9dd}.project-card:nth-child(3n){background:#f3f1e8}
+.project-card:hover{background:#dfe6d5;transform:translateY(-2px)}
+.card-top{display:flex;justify-content:space-between;align-items:center}.project-type{color:var(--olive);font-size:9px;letter-spacing:.08em;text-transform:uppercase}.project-card .project-no{font:500 11px 'Manrope',sans-serif;color:var(--clay)}
+.project-card h3{font:600 clamp(18px,2.2vw,25px)/1.17 'Manrope','IBM Plex Sans Arabic',sans-serif;letter-spacing:-.04em;margin:33px 0 8px;max-width:440px}.project-card .project-place{font-size:11px;color:var(--muted)}.project-open{margin-top:auto;padding-top:21px;font-size:10px;font-weight:600;color:var(--olive)}
+[dir=rtl] .project-card{text-align:right}[dir=rtl] .project-card h3{letter-spacing:0}
+@media(max-width:540px){.behance-projects{grid-template-columns:1fr;gap:11px}.project-card{min-height:190px;padding:19px}.project-card h3{margin-top:24px}}</style><style>
+.portfolio-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:38px 24px}
+.work-card{appearance:none;display:block;width:100%;min-width:0;padding:0;border:0;background:transparent;color:inherit;text-align:start;cursor:pointer}
+.work-image{aspect-ratio:16/10;position:relative;overflow:hidden;background:#d7dbcf;border-radius:3px}
+.work-image img{width:100%;height:100%;display:block;object-fit:cover;transition:transform .55s cubic-bezier(.2,.7,.2,1)}
+.work-card:hover .work-image img,.work-card:focus-visible .work-image img{transform:scale(1.035)}
+.work-index{position:absolute;inset-block-start:14px;inset-inline-start:14px;padding:7px 10px;background:rgba(251,250,246,.94);color:var(--olive);font:500 11px Manrope,sans-serif}
+.work-caption{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding-top:14px;border-bottom:1px solid var(--line);padding-bottom:15px}
+.work-caption h3{margin:0;font:600 16px var(--display);letter-spacing:-.025em}
+.work-caption span{color:var(--muted);font-size:10px;text-align:end;flex:0 0 auto}
+.project-viewer{padding:0;border:0;width:min(1080px,calc(100% - 28px));max-width:none;max-height:calc(100dvh - 28px);overflow:auto;background:var(--paper-light);color:var(--ink);border-radius:5px;box-shadow:0 24px 90px rgba(0,0,0,.3)}
+.project-viewer::backdrop{background:rgba(16,20,17,.82);backdrop-filter:blur(3px)}
+.viewer-shell{position:relative;padding:34px clamp(18px,4vw,48px) 46px}
+.viewer-head{position:relative;padding:0 58px 22px 0;border-bottom:1px solid var(--line)}
+.viewer-kicker{margin:0 0 9px;color:var(--clay);font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.viewer-head h2{margin:0;font:700 clamp(24px,4vw,42px) var(--display);letter-spacing:-.04em;line-height:1.12}
+.viewer-head p{margin:10px 0 0;color:var(--muted);font-size:12px}
+.viewer-close{position:absolute;inset-block-start:0;inset-inline-end:0;width:42px;height:42px;border:1px solid var(--line);border-radius:50%;background:var(--paper);font-size:23px;line-height:1;cursor:pointer}
+.viewer-gallery{display:grid;gap:18px;padding-top:22px}
+.viewer-gallery figure{margin:0;background:#ecebe5}
+.viewer-gallery img{display:block;width:100%;height:auto;max-height:78vh;object-fit:contain;background:#e6e5df}
+.viewer-gallery figcaption{padding:9px 12px;color:var(--muted);font-size:10px}
+@media(max-width:760px){.portfolio-grid{gap:28px 16px}.work-caption{display:block}.work-caption span{display:block;margin-top:6px;text-align:start}}
+@media(max-width:540px){.portfolio-grid{grid-template-columns:1fr;gap:28px}.work-image{aspect-ratio:16/10}.work-caption h3{font-size:16px}.viewer-shell{padding:22px 15px 28px}.viewer-head{padding-inline-end:50px}}
+.hero-art>img{width:100%;height:100%;display:block;object-fit:cover;object-position:center}.about-intro{display:grid;grid-template-columns:clamp(110px,18vw,165px) 1fr;gap:22px;align-items:center;margin-bottom:26px}.about-portrait{width:100%;height:178px;display:block;object-fit:cover;object-position:center 38%;border-radius:2px;background:var(--sage)}.about-intro p{margin:0}@media(max-width:540px){.about-intro{grid-template-columns:96px 1fr;gap:14px;align-items:start}.about-portrait{height:124px}}</style><style id="zha-inspired-direction">
+:root{--paper:#f0f1eb;--paper-light:#f8f9f5;--ink:#111821;--muted:#657078;--olive:#4863f4;--olive-deep:#3148cc;--sage:#d8f56f;--line:#d5d9d5;--clay:#88b820}
+body{background:var(--paper);color:var(--ink)}
+.topbar{width:100%;height:76px;padding-inline:max(32px,calc((100% - 1280px)/2));background:#111821;border:0;color:#f6f7f3;position:relative;z-index:2}
+.brand{color:#f6f7f3;letter-spacing:.04em}.brand-mark{background:var(--sage);color:#111821;border-radius:50% 50% 50% 8%;transform:rotate(-10deg)}
+.nav a{color:#c2c9cc}.nav a:hover{color:var(--sage)}
+.lang-toggle{border-color:#ffffff40;color:#f6f7f3}
+.hero.wrap{width:100%;max-width:none;min-height:610px;padding:88px max(32px,calc((100% - 1280px)/2)) 78px;background:#111821;color:#f6f7f3;grid-template-columns:minmax(0,.82fr) minmax(420px,1.18fr);gap:6vw;align-items:center;position:relative;isolation:isolate;overflow:hidden}
+.hero:before{content:"";position:absolute;z-index:-1;width:500px;height:500px;border:1px solid #ffffff13;border-radius:48% 52% 63% 37%/43% 42% 58% 57%;right:34%;top:-34%;transform:rotate(22deg)}
+.hero:after{content:"";position:absolute;z-index:-1;width:400px;height:400px;border:1px solid #d8f56f35;border-radius:58% 42% 41% 59%/57% 47% 53% 43%;right:30%;bottom:-42%;transform:rotate(-18deg)}
+[dir=rtl] .hero:before{right:auto;left:34%}[dir=rtl] .hero:after{right:auto;left:30%}
+.hero .eyebrow{color:var(--sage);letter-spacing:.14em}.hero h1{font-size:clamp(52px,6vw,86px);line-height:.98;letter-spacing:-.075em;color:#f6f7f3}.hero h1 em{color:var(--sage)}
+.hero-copy{max-width:480px;color:#c5ccce;font-size:14px;line-height:1.9}
+.hero .btn-primary{background:var(--sage);color:#111821;border-radius:40px}.hero .btn-primary:hover{background:#efffae}.hero .btn-quiet{color:#f6f7f3;border-color:#ffffff45;border-radius:40px}.hero .btn-quiet:hover{border-color:var(--sage)}
+.hero-meta{border-color:#ffffff28}.hero-meta .meta-item,.hero-meta .meta-item strong{color:#c5ccce}.hero-meta .meta-item strong{color:#f6f7f3}
+.hero-art{height:clamp(340px,42vw,540px);background:#26303b;clip-path:ellipse(88% 83% at 56% 50%);border-radius:0;overflow:hidden;filter:drop-shadow(0 28px 45px #0005)}
+.hero-art>img{object-position:50% 50%;transform:scale(1.02)}.art-note{left:9%;bottom:8%;max-width:min(370px,78%);padding:13px 17px;background:#f8f9f5;color:#57636b;border-left:3px solid var(--olive);border-radius:0 15px 0 15px;box-shadow:0 12px 28px #0002}
+[dir=rtl] .art-note{left:auto;right:9%;border-left:0;border-right:3px solid var(--olive)}
+.work{background:#f0f1eb;padding:90px 0 104px}.section-head{align-items:end;margin-bottom:36px}.section-head h2{font-size:clamp(34px,4vw,52px);letter-spacing:-.055em}.section-head .eyebrow{color:var(--olive)}.section-head>p{max-width:230px;line-height:1.7}
+.portfolio-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:54px 30px}.work-card{position:relative}.work-image{aspect-ratio:1.52;border-radius:0 42px 0 0;background:#dce2df}.work-image:after{content:"";position:absolute;inset:12px;border:1px solid #ffffff75;pointer-events:none;clip-path:inset(0 0 0 0 round 0 32px 0 0)}.work-card:hover .work-image img,.work-card:focus-visible .work-image img{transform:scale(1.025)}.work-index{background:var(--sage);color:#111821;border-radius:0 0 12px 0;font-weight:700}
+.work-caption{border-color:#aeb7b2;padding-top:17px}.work-caption h3{font-size:clamp(16px,1.5vw,20px)}.work-caption span{color:#53626a}
+.work-card:nth-child(4n+2){margin-top:58px}.work-card:nth-child(4n+3){margin-top:-22px}
+.about{padding-block:100px;grid-template-columns:.8fr 1.2fr;gap:8vw}.about h2{font-size:clamp(38px,5vw,62px);line-height:1.03;letter-spacing:-.06em}.about .eyebrow{color:var(--olive)}.about-intro{grid-template-columns:clamp(125px,19vw,190px) 1fr;gap:26px}.about-portrait{height:216px;border-radius:50% 50% 4px 50%;border:4px solid var(--paper-light);box-shadow:0 0 0 1px var(--line)}.about-text{color:#465158;font-size:14px}.strength{border-color:#b9c1bb}.strength b{color:#17212a}
+.contact{background:#111821;color:#f6f7f3;padding:80px max(32px,calc((100% - 1280px)/2)) 38px;max-width:none;width:100%;position:relative;overflow:hidden}.contact h2{color:#f6f7f3}.contact p,.contact footer{color:#bfc7c8}.contact .eyebrow{color:var(--sage)}.contact .btn-primary{background:var(--sage);color:#111821;border-radius:40px}.contact .btn-quiet{color:#f6f7f3;border-color:#ffffff44;border-radius:40px}
+.project-viewer{border-radius:0 36px 0 0}.project-viewer::backdrop{background:#0b1018d9;backdrop-filter:blur(8px)}.viewer-kicker{color:var(--olive)}.viewer-close{border-radius:0 50% 50% 50%;background:var(--sage);border:0;color:#111821}
+:focus-visible{outline-color:var(--olive)}
+@media(max-width:850px){.hero.wrap{min-height:auto;padding-block:70px;grid-template-columns:1fr;gap:32px}.hero-art{height:390px}.about{grid-template-columns:1fr;gap:32px}.work-card:nth-child(n){margin-top:0}}
+@media(max-width:540px){.topbar{height:68px;padding-inline:18px}.hero.wrap{padding:55px 20px 58px}.hero-art{height:280px;clip-path:ellipse(92% 86% at 54% 50%)}.hero h1{font-size:clamp(49px,14vw,68px)}.hero-meta{gap:10px}.hero-meta .meta-item{font-size:9px}.work{padding:64px 0 72px}.portfolio-grid{grid-template-columns:1fr;gap:32px}.work-image{aspect-ratio:1.35}.about{padding-block:64px}.about-intro{grid-template-columns:98px 1fr;gap:15px}.about-portrait{height:130px}.contact{padding:58px 20px 30px}}
+@media(prefers-reduced-motion:reduce){.work-card:hover .work-image img,.work-card:focus-visible .work-image img{transform:none}}
+</style><style id="personal-white-finish">:root{--paper:#fff;--paper-light:#fff}body,.work,.viewer-gallery figure{background:#fff}.brand{font-size:clamp(17px,1.6vw,21px);font-weight:700;letter-spacing:.015em}.brand-mark{width:38px;height:38px;font-size:13px}</style><style id="personal-cover-finish">
+.brand{font-size:clamp(24px,2.25vw,32px);font-weight:800;letter-spacing:.045em;line-height:1}
+.brand-mark{width:36px;height:36px;font-size:12px}
+.hero-art{height:auto;aspect-ratio:7/4;clip-path:none;border-radius:0 76px 0 0;filter:none;background:#eef0f1}
+.hero-art>img{width:100%;height:100%;object-fit:cover;object-position:center;filter:grayscale(.56) brightness(1.045) contrast(.94);transform:none}
+.hero-art .art-note{display:none}
+[dir=rtl] .hero-art{border-radius:76px 0 0 0}
+@media(max-width:850px){.hero-art{height:auto;aspect-ratio:7/4}}
+@media(max-width:540px){.brand{font-size:21px;letter-spacing:.035em}.brand-mark{width:31px;height:31px}.hero-art{height:auto;aspect-ratio:7/4;border-radius:0 38px 0 0}.hero-art>img{height:100%}[dir=rtl] .hero-art{border-radius:38px 0 0 0}}
+</style><style id="architectural-monograph-direction">
+:root{--paper:#0b0f12;--paper-light:#12171a;--ink:#f0f3ef;--muted:#a2abad;--olive:#b6c9b1;--olive-deep:#d1e0ce;--sage:#d3dfcc;--line:#30383b;--clay:#bac8b6}
+html{background:#090c0f}body{background-color:#090c0f;color:var(--ink);background-image:repeating-radial-gradient(ellipse at 8% 10%,transparent 0 148px,rgba(197,214,202,.035) 149px 150px,transparent 151px 188px),repeating-radial-gradient(ellipse at 92% 38%,transparent 0 183px,rgba(197,214,202,.026) 184px 185px,transparent 186px 224px)}
+.topbar{position:sticky;top:0;z-index:20;background:rgba(9,12,15,.94);border-bottom:1px solid #ffffff17;backdrop-filter:blur(14px)}
+.brand,.nav a{color:#f0f3ef}.brand-mark{background:var(--sage);color:#101512}.nav a:hover{color:var(--sage)}.lang{color:#f0f3ef;border-color:#ffffff35}
+.hero.wrap{background:transparent;color:var(--ink);border-bottom:1px solid #ffffff13}.hero h1{color:var(--ink)}.hero-copy{color:#c0c7c6}.hero .eyebrow,.section-head .eyebrow,.about .eyebrow{color:var(--sage)}.hero-meta{border-color:#ffffff24}.hero-meta .meta-item{color:#aeb7b5}.hero-meta .meta-item strong{color:#f0f3ef}
+.hero .btn-primary,.contact .btn-primary{background:var(--sage);color:#111612}.hero .btn-primary:hover,.contact .btn-primary:hover{background:#e2eadf}.hero .btn-quiet,.contact .btn-quiet{color:#f0f3ef;border-color:#ffffff42}
+.hero-art{background:#171e21;border:1px solid #ffffff19;box-shadow:0 24px 70px #0008}.hero-art>img{filter:grayscale(.46) brightness(.94) contrast(.97)}
+.work{background:transparent;color:var(--ink);padding-block:92px 108px}.section-head h2{color:var(--ink)}.section-head>p{color:var(--muted)}
+.portfolio-grid{gap:26px 24px}.work-card{padding:11px 11px 17px;border:1px solid #ffffff1a;border-radius:19px;background:rgba(17,22,25,.9);color:var(--ink);transition:transform .24s ease,border-color .24s ease,background .24s ease}.work-card:hover,.work-card:focus-visible{transform:translateY(-4px);border-color:#b6c9b16b;background:#151b1e}.work-image{aspect-ratio:1.52;border-radius:12px;background:#20282b}.work-image:after{display:none}.work-caption{padding:15px 5px 2px;border:0;align-items:flex-start}.work-caption h3{color:#f0f3ef;font-size:clamp(16px,1.45vw,19px);line-height:1.35}.work-caption span{padding:6px 9px;border:1px solid #ffffff18;border-radius:99px;color:#bfc8c3;font-size:9px;line-height:1.3;white-space:nowrap}
+.about{color:var(--ink);border-top:1px solid #ffffff17;padding-block:92px}.about h2{color:var(--ink)}.about-text{color:#b8c0bf}.about-portrait{border:1px solid #ffffff31;box-shadow:0 12px 40px #0006}.strength{border-color:#ffffff2a}.strength b{color:#f0f3ef}.strength span{color:#a2abad}
+.contact{background:#11171a;color:#f0f3ef;border-top:1px solid #ffffff1c;padding-top:78px}.contact h2{color:#f0f3ef}.contact p,.contact footer{color:#b7c0be}.contact .eyebrow{color:var(--sage)}.contact footer{border-color:#ffffff20}
+.project-viewer{background:#101518;color:#f0f3ef;border:1px solid #ffffff28;box-shadow:0 30px 100px #000c}.project-viewer::backdrop{background:#050809e8;backdrop-filter:blur(10px)}.viewer-head{border-color:#ffffff25}.viewer-head h2{color:#f0f3ef}.viewer-head p{color:#aeb8b5}.viewer-kicker{color:var(--sage);text-transform:none;letter-spacing:.03em}.viewer-close{background:#d3dfcc;color:#101512}.viewer-gallery figure{background:#171e21}.viewer-gallery img{background:#0b0f12}.viewer-gallery figcaption{color:#adb7b3}
+:focus-visible{outline-color:#d3dfcc}
+@media(max-width:540px){.work{padding-block:62px 70px}.portfolio-grid{gap:18px}.work-card{padding:8px 8px 13px;border-radius:15px}.work-caption{gap:8px;flex-wrap:wrap}.work-caption h3{font-size:16px}.work-caption span{font-size:8px}.about{padding-block:64px}.contact{padding-top:58px}}
+@media(prefers-reduced-motion:reduce){.work-card{transition:none}.work-card:hover,.work-card:focus-visible{transform:none}}
+</style><style id="identity-title-update">.brand{font-size:clamp(22px,2vw,29px);font-weight:650;letter-spacing:.01em}.hero h1{font-size:clamp(54px,7vw,92px);font-weight:800;letter-spacing:-.065em;line-height:.96;margin-top:0;margin-bottom:13px}.hero-role{margin:0 0 20px;color:var(--sage);font-size:clamp(15px,1.5vw,19px);font-weight:600;letter-spacing:.01em;line-height:1.45}.hero-copy{margin-top:0}
+@media(max-width:540px){.brand{font-size:20px}.hero h1{font-size:clamp(45px,13vw,66px)}.hero-role{font-size:15px;margin-bottom:15px}}
+</style><style id="career-progression">
+.career-label{margin:18px 0 9px;color:#aab6ae;font-size:10px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+.career-trail{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 12px;max-width:560px}
+.career-step{display:inline-flex;align-items:center;padding:7px 10px;border:1px solid #ffffff28;border-radius:30px;background:#ffffff08;color:#e0e6e1;font-size:10px;line-height:1.35}
+.career-step:not(:last-child)::after{content:"→";margin-inline-start:8px;color:#b6c9b1;font-weight:700}
+[dir=rtl] .career-step:not(:last-child)::after{content:"←"}
+.sce-accreditation{display:inline-flex;align-items:center;gap:8px;margin-bottom:7px;padding:8px 12px;border:1px solid #b6c9b174;border-radius:30px;background:#b6c9b114;color:#e5ede3;font-size:11px;font-weight:600}
+.sce-check{display:grid;width:18px;height:18px;place-items:center;border-radius:50%;background:#b6c9b1;color:#101512;font-size:11px}
+@media(max-width:540px){.career-label{margin-top:14px;font-size:9px}.career-trail{gap:6px}.career-step{padding:6px 8px;font-size:9px}.career-step:not(:last-child)::after{margin-inline-start:6px}.sce-accreditation{font-size:10px}}
+</style><style id="career-list-and-social-links">
+.career-trail{display:grid;grid-template-columns:minmax(0,1fr);gap:7px;max-width:520px;margin:0 0 13px}
+.career-step{width:100%;justify-content:flex-start;border-radius:9px;padding:8px 12px}
+.career-step:not(:last-child)::after,[dir=rtl] .career-step:not(:last-child)::after{content:none;display:none}
+.hero-ctas{flex-wrap:wrap;gap:8px}
+.hero-ctas .btn{min-height:40px}
+.hero .btn-social{padding-inline:11px;font-size:10px;font-weight:600;letter-spacing:.01em}
+@media(max-width:540px){.career-trail{gap:6px}.career-step{padding:7px 10px}.hero-ctas .btn{min-height:38px}.hero .btn-social{padding-inline:10px;font-size:9px}}
+</style><style id="profile-positioning">.hero-specialty{margin:-8px 0 13px;color:#d4dfcc;font-size:clamp(12px,1.25vw,15px);font-weight:600;letter-spacing:.015em;line-height:1.45}.hero-copy{max-width:500px}.hero-meta .meta-item strong{font-size:clamp(11px,1.15vw,14px)}.hero .btn-email{border-color:#b6c9b174;color:#f0f3ef}@media(max-width:540px){.hero-specialty{font-size:12px;margin-bottom:11px}}</style></head>
+<body>
+  <header class="wrap topbar">
+    <a class="brand" href="#top" aria-label="Khaled Helal home"><span>Khaled Helal</span></a>
+    <nav class="nav" aria-label="Primary navigation">
+      <a href="#work" data-en="Selected work" data-ar="أعمال مختارة">Selected work</a>
+      <a href="#about" data-en="About" data-ar="نبذة">About</a>
+      <a href="#contact" data-en="Contact" data-ar="تواصل">Contact</a>
+      <button class="lang" id="langToggle" type="button" aria-label="Switch language">عربي</button>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="wrap hero">
+      <div>
+        
+        <h1 data-en="KHALED HELAL" data-ar="خالد هلال">KHALED HELAL</h1>
+        <p class="hero-role" data-en="Architect Team Leader" data-ar="مهندس معماري قائد فريق">Architect Team Leader</p>
+        <p class="hero-specialty" data-en="Architect &amp; Landscape Architect · Landscape Design Specialist" data-ar="مهندس معماري ومهندس لاندسكيب · متخصص في تصميم اللاندسكيب">Architect &amp; Landscape Architect · Landscape Design Specialist</p>
+        <p class="career-label" data-en="Career progression" data-ar="المسار المهني">Career progression</p>
+        <div class="career-trail" aria-label="Career progression">
+          <span class="career-step" data-en="Architect Team Leader" data-ar="قائد فريق معماري">Architect Team Leader</span>
+          <span class="career-step" data-en="Landscape Technical Office · New Administrative Capital" data-ar="مكتب فني لاندسكيب · العاصمة الإدارية الجديدة">Landscape Technical Office · New Administrative Capital</span>
+          <span class="career-step" data-en="Central Workshops Manager · Hurghada" data-ar="مدير الورش المركزية · الغردقة">Central Workshops Manager · Hurghada</span>
+          <span class="career-step" data-en="Technical Office Engineer" data-ar="مهندس مكتب فني">Technical Office Engineer</span>
+          <span class="career-step" data-en="Site Execution Engineer" data-ar="مهندس تنفيذ موقع">Site Execution Engineer</span>
+          <span class="career-step" data-en="Site Engineer" data-ar="مهندس موقع">Site Engineer</span>
+        </div>
+        <div class="sce-accreditation"><span class="sce-check" aria-hidden="true">✓</span><span data-en="Saudi Council of Engineers · Accredited" data-ar="معتمد لدى الهيئة السعودية للمهندسين">Saudi Council of Engineers · Accredited</span></div>
+        <p class="hero-copy" data-en="From Egypt to Saudi Arabia, where I am currently based, I work toward building a better world. As an architect and landscape architect specializing in landscape design, I collaborate with clients across sectors to create spaces with deeper meaning and purpose. We envision, research, and innovate—designing a brighter future, together." data-ar="من مصر إلى السعودية، حيث أقيم وأعمل حاليًا، أسعى إلى بناء عالم أفضل. بصفتي مهندسًا معماريًا ومهندس لاندسكيب متخصصًا في تصميم اللاندسكيب، أتعاون مع عملائي في مختلف القطاعات لابتكار مساحات تحمل معنى وهدفًا أعمق. نتصور ونبحث ونبتكر، لنصمم معًا مستقبلًا أكثر إشراقًا.">From Egypt to Saudi Arabia, where I am currently based, I work toward building a better world. As an architect and landscape architect specializing in landscape design, I collaborate with clients across sectors to create spaces with deeper meaning and purpose. We envision, research, and innovate—designing a brighter future, together.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-primary" href="#work"><span data-en="Explore selected work" data-ar="استكشف أعمالي">Explore selected work</span><span class="arrow">↘</span></a>
+          <a class="btn btn-quiet" href="Khaled_Helal_CV.pdf" download><span data-en="Download CV" data-ar="تحميل السيرة الذاتية">Download CV</span><span class="arrow">↓</span></a>          <a class="btn btn-quiet btn-social" href="https://www.linkedin.com/in/khaled-helal-038265195/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a class="btn btn-quiet btn-social" href="https://www.behance.net/khaledhela44d3" target="_blank" rel="noopener noreferrer">Behance</a>
+          <a class="btn btn-quiet btn-social" href="https://wa.me/966534608336" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+          <a class="btn btn-quiet btn-social btn-email" href="mailto:khaledhelal312@gmail.com">Email</a>
+        </div>
+        <div class="hero-meta">
+          <div class="meta-item"><strong data-en="6+ years" data-ar="أكثر من ٦ سنوات">6+ years</strong><span data-en="Experience" data-ar="خبرة عملية">Experience</span></div>
+          <div class="meta-item"><strong data-en="Egypt → Saudi Arabia" data-ar="من مصر إلى السعودية">Egypt → Saudi Arabia</strong><span data-en="Currently based in Saudi Arabia" data-ar="أقيم وأعمل حاليًا في السعودية">Currently based in Saudi Arabia</span></div>
+          <div class="meta-item"><strong data-en="Design to site" data-ar="من التصميم للموقع">Design to site</strong><span data-en="End-to-end delivery" data-ar="من الفكرة للتنفيذ">End-to-end delivery</span></div>
+        </div>
+      </div>
+      <div class="hero-art" aria-label="Portfolio cover featuring selected landscape and urban design projects">
+        <img src="assets/khaled-portfolio-cover.jpg" alt="Portfolio collage featuring landscape architecture and urban design projects by Khaled Helal" loading="eager" fetchpriority="high" decoding="async">
+        <div class="art-note"><strong data-en="Selected works" data-ar="أعمال مختارة">Selected works</strong><span data-en="Landscape architecture & urban design" data-ar="تصميم اللاندسكيب والتصميم الحضري">Landscape architecture &amp; urban design</span></div>
+      </div>
+    </section>
+
+    <section class="work" id="work">
+      <div class="wrap">
+        <div class="section-head">
+          <div><div class="eyebrow" data-en="A selection" data-ar="نماذج من أعمالي">A selection</div><h2 data-en="Selected work" data-ar="مشاريع مختارة">Selected work</h2></div>
+          <p data-en="From Egypt · Currently based in Saudi Arabia" data-ar="من مصر · مقيم حاليًا في السعودية">From Egypt · Currently based in Saudi Arabia</p>
+        </div>
+        <div class="projects portfolio-grid" id="projectGrid" aria-label="Portfolio projects"></div>
+        <dialog class="project-viewer" id="projectViewer" aria-label="Project details"></dialog>
+      </div>
+    </section>
+
+    <section class="wrap about" id="about">
+      <div><div class="eyebrow" data-en="About Khaled" data-ar="نبذة عن خالد">About Khaled</div><h2 data-en="Architecture &amp; landscape<br>from concept to site." data-ar="عمارة ولاندسكيب،<br>من الفكرة إلى الموقع.">Architecture &amp; landscape<br>from concept to site.</h2></div>
+      <div class="about-text">
+        <div class="about-intro"><img class="about-portrait" src="assets/khaled-helal.jpg" alt="Portrait of Khaled Helal" loading="lazy" decoding="async"><p data-en="I am an architect and landscape architect with a strong specialization in landscape design. My experience spans architectural and public-realm design, concept development, municipal review, technical office leadership, and field supervision." data-ar="أنا مهندس معماري ومهندس لاندسكيب، متخصص بشكل أساسي في تصميم اللاندسكيب. تمتد خبرتي إلى التصميم المعماري والفراغات العامة، وتطوير الأفكار، ومراجعات الجهات، وقيادة المكتب الفني والإشراف الميداني.">I am an architect and landscape architect with a strong specialization in landscape design. My experience spans architectural and public-realm design, concept development, municipal review, technical office leadership, and field supervision.</p></div>
+        <p data-en="My career began in Egypt and continues in Saudi Arabia, where I am now based. I have worked on consultant and contractor teams across architecture and landscape—from public parks and streetscapes to civic, residential, and community projects." data-ar="بدأت مسيرتي المهنية في مصر، وأواصل عملي في السعودية حيث أقيم حاليًا. عملت مع فرق استشارية ومقاولين في العمارة واللاندسكيب، من الحدائق العامة وتطوير الشوارع إلى المشروعات الخدمية والسكنية والمجتمعية.">My career began in Egypt and continues in Saudi Arabia, where I am now based. I have worked on consultant and contractor teams across architecture and landscape—from public parks and streetscapes to civic, residential, and community projects.</p>
+        <div class="strengths">
+          <div class="strength"><b data-en="Architecture &amp; landscape design" data-ar="التصميم المعماري وتصميم اللاندسكيب">Architecture &amp; landscape design</b><span data-en="Architectural design, public parks, streetscapes &amp; public spaces" data-ar="تصميم معماري، وحدائق عامة، وشوارع وفراغات عامة">Architectural design, public parks, streetscapes &amp; public spaces</span></div>
+          <div class="strength"><b data-en="Technical office leadership" data-ar="قيادة المكتب الفني">Technical office leadership</b><span data-en="Drawings, submittals, QA/QC, quantities & contracts" data-ar="رسومات، واعتمادات، وضبط جودة، وكميات وعقود">Drawings, submittals, QA/QC, quantities & contracts</span></div>
+          <div class="strength"><b data-en="Site coordination" data-ar="التنسيق والإشراف الميداني">Site coordination</b><span data-en="Design reviews, constructability, field delivery" data-ar="مراجعات التصميم، وقابلية التنفيذ، والإشراف الميداني">Design reviews, constructability, field delivery</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="wrap contact-grid">
+        <div>
+          <div class="eyebrow" data-en="Let’s talk" data-ar="لنتواصل">Let’s talk</div>
+          <h2 data-en="Have a project or opportunity in mind?" data-ar="لديك مشروع أو فرصة مناسبة؟">Have a project or opportunity in mind?</h2>
+          <p class="contact-copy" data-en="I am open to opportunities in architecture, landscape architecture, and technical delivery. My career began in Egypt; I am currently based in Saudi Arabia." data-ar="منفتح على فرص في العمارة وتصميم اللاندسكيب والإدارة الفنية للمشروعات. بدأت مسيرتي في مصر وأقيم حاليًا في السعودية.">I am open to opportunities in architecture, landscape architecture, and technical delivery. My career began in Egypt; I am currently based in Saudi Arabia.</p>
+          <div class="contact-links">
+            <a href="mailto:khaledhelal312@gmail.com" data-en="Email Khaled ↗" data-ar="راسل خالد ↗">Email Khaled ↗</a>
+            <a href="https://wa.me/966534608336" target="_blank" rel="noreferrer" data-en="WhatsApp ↗" data-ar="واتساب ↗">WhatsApp ↗</a>
+            <a href="Khaled_Helal_CV.pdf" download data-en="Download CV ↓" data-ar="تحميل السيرة الذاتية ↓">Download CV ↓</a>
+          </div>
+        </div>
+        <form class="contact-form" id="contactForm">
+          <div><label for="name" data-en="Your name" data-ar="اسمك">Your name</label><input id="name" name="name" required placeholder="Name"></div>
+          <div><label for="email" data-en="Your email" data-ar="بريدك الإلكتروني">Your email</label><input id="email" name="email" type="email" required placeholder="you@example.com"></div>
+          <div class="full"><label for="message" data-en="How can I help?" data-ar="كيف يمكنني مساعدتك؟">How can I help?</label><textarea id="message" name="message" required placeholder="Tell me a little about the opportunity..."></textarea></div>
+          <button class="btn btn-primary" type="submit"><span data-en="Send an email" data-ar="إرسال رسالة">Send an email</span><span class="arrow">↗</span></button>
+        </form>
+      </div>
+      <footer class="wrap"><span>© <span id="year"></span> Khaled Helal</span><span data-en="Architecture · Landscape Architecture · Technical Delivery" data-ar="عمارة · هندسة لاندسكيب · إدارة فنية">Architecture · Landscape Architecture · Technical Delivery</span></footer>
+    </section>
+  </main>
+<script id="portfolioProjectData" type="application/json">[{"slug":"project-01","folder":"Proposed Plan for the Southern Zone","en":"Proposed Plan for the Southern Zone","ar":"المخطط المقترح للمنطقة الجنوبية","type":"Urban Planning · Jazan","typeAr":"تخطيط حضري · جازان","images":["assets/projects/project-01/01.jpg","assets/projects/project-01/02.jpg","assets/projects/project-01/03.jpg","assets/projects/project-01/04.jpg","assets/projects/project-01/05.jpg","assets/projects/project-01/06.jpg","assets/projects/project-01/07.jpg","assets/projects/project-01/08.jpg","assets/projects/project-01/09.jpg","assets/projects/project-01/10.jpg"]},{"slug":"project-02","folder":"Proposal for the Old Airport Area","en":"Proposal for the Old Airport Area","ar":"مقترح منطقة المطار القديم","type":"Urban Design · Jazan","typeAr":"تصميم حضري · جازان","images":["assets/projects/project-02/01.jpg","assets/projects/project-02/02.jpg","assets/projects/project-02/03.jpg","assets/projects/project-02/04.jpg"]},{"slug":"project-03","folder":"Design of Jazan City Corniche","en":"Design of Jazan City Corniche","ar":"تصميم كورنيش مدينة جازان","type":"Coastal Public Realm · Jazan","typeAr":"واجهة بحرية عامة · جازان","images":["assets/projects/project-03/01.jpg","assets/projects/project-03/02.jpg","assets/projects/project-03/03.jpg","assets/projects/project-03/04.jpg","assets/projects/project-03/05.jpg","assets/projects/project-03/06.jpg","assets/projects/project-03/07.jpg","assets/projects/project-03/08.jpg","assets/projects/project-03/09.jpg","assets/projects/project-03/10.jpg","assets/projects/project-03/11.jpg","assets/projects/project-03/12.jpg","assets/projects/project-03/13.jpg"]},{"slug":"project-04","folder":"Development of the Southern Corniche Road in Jazan","en":"Development of the Southern Corniche Road","ar":"تطوير طريق الكورنيش الجنوبي","type":"Road & Landscape · Jazan","typeAr":"طرق ولاندسكيب · جازان","images":["assets/projects/project-04/01.jpg","assets/projects/project-04/02.jpg","assets/projects/project-04/03.jpg"]},{"slug":"project-05","folder":"Al-Salam Park — Under Construction","en":"Al-Salam Park — Under Construction","ar":"حديقة السلام — تحت التنفيذ","type":"Public Park · Hail","typeAr":"حديقة عامة · حائل","images":["assets/projects/project-05/01.jpg","assets/projects/project-05/02.jpg","assets/projects/project-05/03.jpg","assets/projects/project-05/04.jpg"]},{"slug":"project-06","folder":"Al-Suyouf Square","en":"Al-Suyouf Square","ar":"ساحة السيوف","type":"Public Realm · Jazan","typeAr":"فراغ عام · جازان","images":["assets/projects/project-06/01.jpg","assets/projects/project-06/02.jpg","assets/projects/project-06/03.jpg","assets/projects/project-06/04.jpg","assets/projects/project-06/05.jpg"]},{"slug":"project-07","folder":"Development of Al-Marfa Road in Jazan","en":"Development of Al-Marfa Road","ar":"تطوير طريق المرفأ","type":"Road Design · Jazan","typeAr":"تصميم طرق · جازان","images":["assets/projects/project-07/01.jpg","assets/projects/project-07/02.jpg","assets/projects/project-07/03.jpg","assets/projects/project-07/04.jpg","assets/projects/project-07/05.jpg","assets/projects/project-07/06.jpg","assets/projects/project-07/07.jpg"]},{"slug":"project-08","folder":"Development of Al-Ardah Lookout in Jazan","en":"Development of Al-Ardah Lookout","ar":"تطوير مطل العارضة","type":"Public Realm · Jazan","typeAr":"فراغ عام · جازان","images":["assets/projects/project-08/01.jpg","assets/projects/project-08/02.jpg","assets/projects/project-08/03.jpg","assets/projects/project-08/04.jpg","assets/projects/project-08/05.jpg","assets/projects/project-08/06.jpg","assets/projects/project-08/07.jpg","assets/projects/project-08/08.jpg","assets/projects/project-08/09.jpg","assets/projects/project-08/10.jpg"]},{"slug":"project-09","folder":"Development of the Al-Fusan viewpoint in Jazan","en":"Development of the Al-Fusan Viewpoint","ar":"تطوير مطل الفوسان","type":"Public Realm · Jazan","typeAr":"فراغ عام · جازان","images":["assets/projects/project-09/01.jpg","assets/projects/project-09/02.jpg"]},{"slug":"project-10","folder":"Jazan Airport Road","en":"Jazan Airport Road","ar":"طريق مطار جازان","type":"Road Design · Jazan","typeAr":"تصميم طرق · جازان","images":["assets/projects/project-10/01.jpg","assets/projects/project-10/02.jpg"]},{"slug":"project-11","folder":"Jazan Gate","en":"Jazan Gate","ar":"بوابة جازان","type":"Urban Landmark · Jazan","typeAr":"معلم حضري · جازان","images":["assets/projects/project-11/01.webp","assets/projects/project-11/02.webp"]},{"slug":"project-12","folder":"Design of AL-Marjan Island in Jazan","en":"Design of Al-Marjan Island","ar":"تصميم جزيرة المرجان","type":"Master Planning · Jazan","typeAr":"تخطيط عام · جازان","images":["assets/projects/project-12/01.jpg","assets/projects/project-12/02.jpg","assets/projects/project-12/03.jpg","assets/projects/project-12/04.jpg","assets/projects/project-12/05.jpg","assets/projects/project-12/06.jpg","assets/projects/project-12/07.jpg","assets/projects/project-12/08.jpg","assets/projects/project-12/09.jpg","assets/projects/project-12/10.jpg"]},{"slug":"project-13","folder":"Design of the Illuminated Garden in Hail","en":"Design of the Illuminated Garden","ar":"تصميم الحديقة المضيئة","type":"Public Park · Hail","typeAr":"حديقة عامة · حائل","images":["assets/projects/project-13/01.jpg","assets/projects/project-13/02.jpg","assets/projects/project-13/03.jpg","assets/projects/project-13/04.jpg","assets/projects/project-13/05.jpg","assets/projects/project-13/06.jpg","assets/projects/project-13/07.jpg","assets/projects/project-13/08.jpg","assets/projects/project-13/09.jpg","assets/projects/project-13/10.jpg","assets/projects/project-13/11.jpg"]},{"slug":"project-14","folder":"Al-Salam Park","en":"Al-Salam Park","ar":"حديقة السلام","type":"Public Park · Hail","typeAr":"حديقة عامة · حائل","images":["assets/projects/project-14/01.jpg","assets/projects/project-14/02.jpg","assets/projects/project-14/03.jpg","assets/projects/project-14/04.jpg","assets/projects/project-14/05.jpg","assets/projects/project-14/06.jpg","assets/projects/project-14/07.jpg","assets/projects/project-14/08.jpg","assets/projects/project-14/09.jpg","assets/projects/project-14/10.jpg","assets/projects/project-14/11.jpg","assets/projects/project-14/12.jpg","assets/projects/project-14/13.jpg","assets/projects/project-14/14.jpg","assets/projects/project-14/15.jpg","assets/projects/project-14/16.jpg","assets/projects/project-14/17.jpg","assets/projects/project-14/18.jpg","assets/projects/project-14/19.jpg","assets/projects/project-14/20.jpg","assets/projects/project-14/21.jpg","assets/projects/project-14/22.jpg","assets/projects/project-14/23.jpg","assets/projects/project-14/24.jpg","assets/projects/project-14/25.jpg","assets/projects/project-14/26.jpg","assets/projects/project-14/27.jpg","assets/projects/project-14/28.jpg","assets/projects/project-14/29.jpg","assets/projects/project-14/30.jpg","assets/projects/project-14/31.jpg","assets/projects/project-14/32.jpg","assets/projects/project-14/33.jpg","assets/projects/project-14/34.jpg","assets/projects/project-14/35.jpg","assets/projects/project-14/36.jpg","assets/projects/project-14/37.jpg","assets/projects/project-14/38.jpg","assets/projects/project-14/39.jpg","assets/projects/project-14/40.jpg"]},{"slug":"project-15","folder":"Design of the Tower Roundabout in the city of Hail","en":"Design of the Tower Roundabout","ar":"تصميم دوار البرج","type":"Road & Public Realm · Hail","typeAr":"طرق وفراغ عام · حائل","images":["assets/projects/project-15/01.jpg","assets/projects/project-15/02.jpg","assets/projects/project-15/03.jpg","assets/projects/project-15/04.jpg","assets/projects/project-15/05.jpg","assets/projects/project-15/06.jpg","assets/projects/project-15/07.jpg"]},{"slug":"project-16","folder":"Design of an open-air chess setup in the city of Ha'il, Saudi Arabia","en":"Open-Air Chess in Ha'il","ar":"مساحة شطرنج مفتوحة في حائل","type":"Public Realm · Hail","typeAr":"فراغ عام · حائل","images":["assets/projects/project-16/01.jpg","assets/projects/project-16/02.jpg","assets/projects/project-16/03.jpg","assets/projects/project-16/04.jpg","assets/projects/project-16/05.jpg","assets/projects/project-16/06.jpg","assets/projects/project-16/07.jpg","assets/projects/project-16/08.jpg"]},{"slug":"project-17","folder":"Food stalls in parks","en":"Food Stalls in Parks","ar":"أكشاك الطعام في الحدائق","type":"Park Amenities","typeAr":"مرافق الحدائق","images":["assets/projects/project-17/01.jpg","assets/projects/project-17/02.jpg"]},{"slug":"project-18","folder":"Hail Café","en":"Hail Café","ar":"مقهى حائل","type":"Hospitality · Hail","typeAr":"ضيافة · حائل","images":["assets/projects/project-18/01.jpg","assets/projects/project-18/02.jpg","assets/projects/project-18/03.jpg","assets/projects/project-18/04.jpg","assets/projects/project-18/05.jpg","assets/projects/project-18/06.jpg","assets/projects/project-18/07.jpg","assets/projects/project-18/08.jpg"]},{"slug":"project-19","folder":"Services Area — New Administrative Capital","en":"Services Area — New Administrative Capital","ar":"منطقة الخدمات — العاصمة الإدارية الجديدة","type":"Civic Design · Egypt","typeAr":"تصميم خدمي · مصر","images":["assets/projects/project-19/01.jpg","assets/projects/project-19/02.jpg","assets/projects/project-19/03.jpg","assets/projects/project-19/04.jpg"]},{"slug":"project-20","folder":"Design of the commercial centers zone in the New Administrative Capital","en":"Commercial Centers Zone — New Administrative Capital","ar":"منطقة المراكز التجارية — العاصمة الإدارية الجديدة","type":"Commercial Planning · Egypt","typeAr":"تخطيط تجاري · مصر","images":["assets/projects/project-20/01.jpg","assets/projects/project-20/02.jpg","assets/projects/project-20/03.jpg","assets/projects/project-20/04.jpg","assets/projects/project-20/05.jpg","assets/projects/project-20/06.jpg","assets/projects/project-20/07.jpg","assets/projects/project-20/08.jpg","assets/projects/project-20/09.jpg","assets/projects/project-20/10.jpg","assets/projects/project-20/11.jpg","assets/projects/project-20/12.jpg"]},{"slug":"project-21","folder":"Design of a commercial, administrative, and residential building","en":"Commercial, Administrative & Residential Building","ar":"مبنى تجاري وإداري وسكني","type":"Architecture · Egypt","typeAr":"عمارة · مصر","images":["assets/projects/project-21/01.jpg","assets/projects/project-21/02.jpg","assets/projects/project-21/03.jpg","assets/projects/project-21/04.jpg","assets/projects/project-21/05.jpg","assets/projects/project-21/06.jpg"]},{"slug":"project-22","folder":"Astronomical Observatory Design","en":"Astronomical Observatory","ar":"المرصد الفلكي","type":"Architecture Concept","typeAr":"تصميم معماري","images":["assets/projects/project-22/01.jpg","assets/projects/project-22/02.jpg","assets/projects/project-22/03.jpg","assets/projects/project-22/04.jpg"]},{"slug":"project-23","folder":"Bridge Cladding","en":"Bridge Cladding","ar":"كسوة الجسر","type":"Infrastructure · Jazan","typeAr":"بنية تحتية · جازان","images":["assets/projects/project-23/01.jpg","assets/projects/project-23/02.jpg","assets/projects/project-23/03.jpg","assets/projects/project-23/04.jpg","assets/projects/project-23/05.jpg","assets/projects/project-23/06.jpg","assets/projects/project-23/07.jpg","assets/projects/project-23/08.jpg"]},{"slug":"project-24","folder":"Villa 01","en":"Villa 01","ar":"فيلا ٠١","type":"Residential Architecture","typeAr":"عمارة سكنية","images":["assets/projects/project-24/01.jpg","assets/projects/project-24/02.jpg","assets/projects/project-24/03.jpg","assets/projects/project-24/04.jpg","assets/projects/project-24/05.jpg","assets/projects/project-24/06.jpg","assets/projects/project-24/07.jpg","assets/projects/project-24/08.jpg"]},{"slug":"project-25","folder":"Villa 02","en":"Villa 02","ar":"فيلا ٠٢","type":"Residential Architecture","typeAr":"عمارة سكنية","images":["assets/projects/project-25/01.jpg","assets/projects/project-25/02.jpg","assets/projects/project-25/03.jpg","assets/projects/project-25/04.jpg","assets/projects/project-25/05.jpg","assets/projects/project-25/06.jpg","assets/projects/project-25/07.jpg","assets/projects/project-25/08.jpg","assets/projects/project-25/09.jpg","assets/projects/project-25/10.jpg","assets/projects/project-25/11.jpg","assets/projects/project-25/12.jpg","assets/projects/project-25/13.jpg"]},{"slug":"project-26","folder":"W.C in the garden","en":"Garden Restrooms","ar":"دورات مياه في الحديقة","type":"Park Amenities","typeAr":"مرافق الحدائق","images":["assets/projects/project-26/01.jpg","assets/projects/project-26/02.jpg"]}]</script>
+    <script>
+    const toggle = document.getElementById('langToggle');
+    const projectGrid = document.getElementById('projectGrid');
+    const projectViewer = document.getElementById('projectViewer');
+    const projects = JSON.parse(document.getElementById('portfolioProjectData').textContent);
+    let language = 'en';
+    const esc = (value) => String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
+    function setLanguage(next) {
+      language = next;
+      document.documentElement.lang = next;
+      document.body.dir = next === 'ar' ? 'rtl' : 'ltr';
+      document.querySelectorAll('[data-en][data-ar]').forEach((node) => { node.innerHTML = node.dataset[next]; });
+      toggle.textContent = next === 'en' ? 'عربي' : 'English';
+      toggle.setAttribute('aria-label', next === 'en' ? 'Switch to Arabic' : 'Switch to English');
+      document.title = next === 'en' ? 'Khaled Helal — Architect & Landscape Architect' : 'خالد هلال — مهندس معماري ومهندس لاندسكيب';
+    }
+    function renderProjects() {
+      projectGrid.innerHTML = projects.map((project, index) => {
+        const title = language === 'en' ? project.en : project.ar;
+        const type = language === 'en' ? project.type : project.typeAr;
+        return '<button class="work-card" type="button" data-project-index="' + index + '" aria-label="' + esc(title) + '"><div class="work-image"><img src="' + project.images[0] + '" alt="' + esc(title) + '" loading="lazy" decoding="async"></div><div class="work-caption"><h3 data-en="' + esc(project.en) + '" data-ar="' + esc(project.ar) + '">' + esc(title) + '</h3><span data-en="' + esc(project.type) + '" data-ar="' + esc(project.typeAr) + '">' + esc(type) + '</span></div></button>';
+      }).join('');
+    }
+    function openProject(index) {
+      const project = projects[index];
+      const title = language === 'en' ? project.en : project.ar;
+      const type = language === 'en' ? project.type : project.typeAr;
+      const gallery = project.images.map((src, imageIndex) => '<figure><img src="' + src + '" alt="' + esc(title) + ' — ' + String(imageIndex + 1).padStart(2, '0') + '" loading="lazy" decoding="async"><figcaption>' + (language === 'en' ? 'Image ' : 'صورة ') + String(imageIndex + 1).padStart(2, '0') + '</figcaption></figure>').join('');
+      projectViewer.innerHTML = '<div class="viewer-shell"><button class="viewer-close" type="button" aria-label="' + (language === 'en' ? 'Close project' : 'إغلاق المشروع') + '">×</button><header class="viewer-head"><p class="viewer-kicker">' + (language === 'en' ? 'Full design · A to Z' : 'التصميم بالكامل') + '</p><h2 data-en="' + esc(project.en) + '" data-ar="' + esc(project.ar) + '">' + esc(title) + '</h2><p data-en="' + esc(project.type) + '" data-ar="' + esc(project.typeAr) + '">' + esc(type) + '</p></header><div class="viewer-gallery">' + gallery + '</div></div>';
+      projectViewer.showModal();
+      projectViewer.querySelector('.viewer-close').addEventListener('click', () => projectViewer.close());
+    }
+    renderProjects();
+    projectGrid.addEventListener('click', (event) => { const card = event.target.closest('[data-project-index]'); if (card) openProject(Number(card.dataset.projectIndex)); });
+    projectViewer.addEventListener('click', (event) => { if (event.target === projectViewer) projectViewer.close(); });
+    toggle.addEventListener('click', () => { setLanguage(language === 'en' ? 'ar' : 'en'); renderProjects(); });
+    document.getElementById('year').textContent = new Date().getFullYear();
+    document.getElementById('contactForm').addEventListener('submit', (event) => { event.preventDefault(); const data = new FormData(event.currentTarget); const subject = encodeURIComponent('Portfolio inquiry from ' + data.get('name')); const body = encodeURIComponent(data.get('message') + '\n\nReply to: ' + data.get('email')); window.location.href = 'mailto:khaledhelal312@gmail.com?subject=' + subject + '&body=' + body; });
+  </script>
+</body>
+</html>
