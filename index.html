@@ -439,9 +439,35 @@ button,input,textarea,select,.btn,.lang,.career-step,.sce-accreditation,.sce-che
 @media(max-width:1100px){.work-image{height:clamp(150px,17vw,180px)}}
 @media(max-width:820px){.work-image{height:clamp(145px,22vw,175px)}}
 @media(max-width:580px){.work-image{height:clamp(135px,34vw,190px)}}
-</style><style id="clean-header-width">
-header.topbar{background:#F8F7F3!important;border-bottom:1px solid #c2ccc1!important;overflow:visible}
+</style><style id="final-portfolio-cascade">
+:root{--paper:#F8F7F3!important;--paper-light:#F8F7F3!important;--ink:#354a38!important;--muted:#667567!important;--olive:#4F6B4A!important;--olive-deep:#3f593e!important;--line:#c2ccc1!important;--clay:#4F6B4A!important}
+html,body{max-width:100%;overflow-x:hidden;background:#F8F7F3!important;color:#354a38!important}
+header.topbar{width:100%;max-width:none;box-sizing:border-box;background:#F8F7F3!important;color:#4F6B4A!important;border-bottom:1px solid #c2ccc1!important;overflow:visible}
 header.topbar::before{display:none!important;content:none!important}
+.topbar .brand,.topbar .nav,.topbar .nav a,.topbar .lang{color:#4F6B4A!important}
+.hero,.work,.about,.contact{background:#F8F7F3!important;color:#354a38!important}
+.hero h1,.hero-role,.hero-specialty,.career-label,.section-head h2,.category-head h3,.about h2,.contact h2,.work-caption h3{color:#354a38!important}
+.hero-copy,.about-text,.contact .contact-copy{color:#566557!important}
+.career-step{background:#fff!important;color:#354a38!important;border-color:#c2ccc1!important;border-radius:4px!important}
+.hero-art{min-width:0;overflow:hidden;background:#F8F7F3!important;border-color:#c2ccc1!important;box-shadow:none!important}
+.hero-art>img{max-width:100%;object-fit:cover}
+.contact{border-top:1px solid #c2ccc1!important}
+.contact-links a,.contact footer{color:#4F6B4A!important;border-color:#c2ccc1!important}
+.projects-grid{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;align-items:start!important;grid-auto-flow:row!important;gap:34px 18px!important}
+.work-card{display:flex!important;flex-direction:column!important;align-items:stretch!important;width:100%!important;min-width:0!important;padding:0!important;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;transform:none!important;color:#354a38!important}
+.work-image{display:block!important;width:100%!important;height:clamp(150px,14vw,188px)!important;aspect-ratio:auto!important;overflow:hidden!important;border:1px solid #c2ccc1!important;border-radius:4px!important;background:#F8F7F3!important}
+.work-image img{display:block!important;width:100%!important;height:100%!important;object-fit:cover!important;object-position:center top!important;transition:transform .3s ease!important}
+.work-card:hover .work-image img,.work-card:focus-visible .work-image img{transform:scale(1.035)!important}
+.work-caption{display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:4px!important;margin-top:10px!important;padding:10px 0 0!important;border-top:1px solid #aab8aa!important;border-bottom:0!important}
+.work-caption h3{font-size:clamp(13px,1.02vw,16px)!important;line-height:1.35!important}
+.work-caption span{color:#667567!important;font-size:10px!important;white-space:normal!important}
+.project-category+.project-category{border-top:1px solid #aab8aa!important}
+.category-head::after{background:#aab8aa!important}
+button,input,textarea,.btn,.lang,.career-step,.sce-accreditation,.hero-art,.work-image,.about-portrait,.project-viewer,.viewer-close{border-radius:4px!important}
+@media(max-width:1100px){.projects-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}.work-image{height:clamp(150px,17vw,180px)!important}}
+@media(max-width:820px){.projects-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}.work-image{height:clamp(145px,22vw,175px)!important}}
+@media(max-width:580px){.projects-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:26px 12px!important}.work-image{height:clamp(135px,34vw,190px)!important}}
+@media(max-width:380px){.projects-grid{grid-template-columns:1fr!important}}
 </style></head>
 <body>
   <header class="wrap topbar">
