@@ -560,9 +560,9 @@ h1,h2,h3,.brand,.section-head h2,.category-head h3,.viewer-head h2{font-family:"
 html,body{background-color:#FAF9F6!important}
 .hero,.work,.about,.contact,.topbar,.topbar::before{background-color:transparent!important;background-image:none!important}
 body{position:relative;isolation:isolate}
-body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:radial-gradient(circle,rgba(62,78,65,.28) .8px,transparent 1.15px);background-size:30px 30px;background-position:0 0;opacity:.55;animation:portfolio-dot-drift 48s linear infinite}
-@keyframes portfolio-dot-drift{to{background-position:60px 60px}}
-@media(prefers-reduced-motion:reduce){body::before{animation:none}}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:radial-gradient(circle,rgba(62,78,65,.28) .8px,transparent 1.15px);background-size:30px 30px;background-position:var(--dot-x,0px) var(--dot-y,0px);opacity:0;transition:opacity .2s ease}
+body.dots-visible::before{opacity:.55}
+@media(hover:none){body::before{display:none}}
 </style></head>
 <body>
   <header class="wrap topbar">
@@ -706,6 +706,22 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
     toggle.addEventListener('click', () => { setLanguage(language === 'en' ? 'ar' : 'en'); renderProjects(); });
     document.getElementById('year').textContent = new Date().getFullYear();
     document.getElementById('contactForm').addEventListener('submit', (event) => { event.preventDefault(); const data = new FormData(event.currentTarget); const subject = encodeURIComponent('Portfolio inquiry from ' + data.get('name')); const body = encodeURIComponent(data.get('message') + '\n\nReply to: ' + data.get('email')); window.location.href = 'mailto:khaledhelal312@gmail.com?subject=' + subject + '&body=' + body; });
+    (() => {
+      const contentTargets = 'a,button,input,textarea,select,label,img,svg,h1,h2,h3,h4,p,strong,em,span,figure,form,.career-step,.sce-accreditation,.meta-item,.work-card,.hero-art,.art-note,.strength,.category-head,.section-head,.viewer-shell,.viewer-head,.viewer-gallery';
+      document.addEventListener('pointermove', (event) => {
+        if (event.pointerType !== 'mouse') return;
+        const target = event.target instanceof Element ? event.target : null;
+        const overContent = !!target?.closest(contentTargets);
+        document.body.classList.toggle('dots-visible', !overContent);
+        if (!overContent) {
+          document.body.style.setProperty('--dot-x', `${-(event.clientX % 30)}px`);
+          document.body.style.setProperty('--dot-y', `${-(event.clientY % 30)}px`);
+        }
+      });
+      const hideDots = () => document.body.classList.remove('dots-visible');
+      window.addEventListener('blur', hideDots);
+      document.addEventListener('pointerout', (event) => { if (!event.relatedTarget) hideDots(); });
+    })();
   </script>
 
 </body>
