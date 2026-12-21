@@ -529,6 +529,17 @@ h1,h2,h3,.brand,.section-head h2,.category-head h3,.viewer-head h2{font-family:"
 .hero-summary .hero-ctas{margin-top:18px!important;gap:8px}
 @media(max-width:850px){.hero{grid-template-columns:minmax(0,1fr)!important;grid-template-areas:"name" "cover" "profile" "summary"!important;gap:22px!important;padding-top:14px!important;padding-bottom:52px!important}.hero-art{width:100%;aspect-ratio:1500/640!important}.hero-profile .hero-meta{max-width:540px}}
 @media(max-width:580px){.hero{gap:18px!important;padding-top:10px!important}.hero-profile .hero-meta{grid-template-columns:1fr 1fr;gap:10px}.hero-summary .hero-ctas{margin-top:15px!important}}
+</style><style id="hero-profile-spacing">
+.hero{grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr)!important;grid-template-areas:"left right"!important;align-items:start!important;gap:clamp(28px,4vw,56px)!important;padding-top:12px!important;padding-bottom:48px!important;min-height:0!important}
+.hero-left,.hero-right{min-width:0}
+.hero-left{grid-area:left;display:flex;flex-direction:column;gap:14px}
+.hero-right{grid-area:right;display:flex;flex-direction:column;gap:20px}
+.hero-name,.hero-art,.hero-profile,.hero-summary{grid-area:auto!important}
+.hero-name h1 em{font-style:normal!important;font-weight:400!important}
+.hero-profile .hero-role{margin-top:0!important}
+.hero-profile .career-label{margin-top:12px!important}
+@media(max-width:850px){.hero{grid-template-columns:minmax(0,1fr)!important;grid-template-areas:"left" "right"!important;gap:24px!important;padding-top:14px!important;padding-bottom:48px!important}.hero-art{width:100%}}
+@media(max-width:580px){.hero{gap:20px!important;padding-top:10px!important;padding-bottom:40px!important}.hero-left{gap:11px}}
 </style></head>
 <body>
   <header class="wrap topbar">
@@ -543,12 +554,9 @@ h1,h2,h3,.brand,.section-head h2,.category-head h3,.viewer-head h2{font-family:"
 
   <main id="top">
     <section class="wrap hero" id="about">
+      <div class="hero-left">
       <div class="hero-name">
         <h1 data-en="KHALED <em>HELAL</em>" data-ar="خالد هلال">KHALED <em>HELAL</em></h1>
-      </div>
-      <div class="hero-art" aria-label="Portfolio cover featuring selected landscape and urban design projects">
-        <img src="assets/khaled-portfolio-cover.jpg" alt="Landscape architecture and urban design portfolio collage with portrait of Khaled Helal" loading="eager" fetchpriority="high" decoding="async">
-        <div class="art-note"><strong data-en="Selected works" data-ar="أعمال مختارة">Selected works</strong><span data-en="Landscape architecture & urban design" data-ar="تصميم اللاندسكيب والتصميم الحضري">Landscape architecture &amp; urban design</span></div>
       </div>
       <div class="hero-profile">
         <p class="hero-role" data-en="Architect" data-ar="مهندس معماري">Architect</p>
@@ -570,6 +578,12 @@ h1,h2,h3,.brand,.section-head h2,.category-head h3,.viewer-head h2{font-family:"
           <div class="meta-item"><strong data-en="Design to site" data-ar="من التصميم للموقع">Design to site</strong><span data-en="End-to-end delivery" data-ar="من الفكرة للتنفيذ">End-to-end delivery</span></div>
         </div>
       </div>
+      </div>
+      <div class="hero-right">
+      <div class="hero-art" aria-label="Portfolio cover featuring selected landscape and urban design projects">
+        <img src="assets/khaled-portfolio-cover.jpg" alt="Landscape architecture and urban design portfolio collage with portrait of Khaled Helal" loading="eager" fetchpriority="high" decoding="async">
+        <div class="art-note"><strong data-en="Selected works" data-ar="أعمال مختارة">Selected works</strong><span data-en="Landscape architecture & urban design" data-ar="تصميم اللاندسكيب والتصميم الحضري">Landscape architecture &amp; urban design</span></div>
+      </div>
       <div class="hero-summary">
         <p class="hero-copy" data-en="From Egypt to Saudi Arabia, where I am currently based, I work toward building a better world. As an architect and landscape architect specializing in landscape design, I collaborate with clients across sectors to create spaces with deeper meaning and purpose. We envision, research, and innovate—designing a brighter future, together." data-ar="من مصر إلى السعودية، حيث أقيم وأعمل حاليًا، أسعى إلى بناء عالم أفضل. بصفتي مهندسًا معماريًا ومهندس لاندسكيب متخصصًا في تصميم اللاندسكيب، أتعاون مع عملائي في مختلف القطاعات لابتكار مساحات تحمل معنى وهدفًا أعمق. نتصور ونبحث ونبتكر، لنصمم معًا مستقبلًا أكثر إشراقًا.">From Egypt to Saudi Arabia, where I am currently based, I work toward building a better world. As an architect and landscape architect specializing in landscape design, I collaborate with clients across sectors to create spaces with deeper meaning and purpose. We envision, research, and innovate—designing a brighter future, together.</p>
         <div class="hero-bio">
@@ -588,6 +602,7 @@ h1,h2,h3,.brand,.section-head h2,.category-head h3,.viewer-head h2{font-family:"
           <a class="btn btn-quiet btn-social" href="https://wa.me/966534608336" target="_blank" rel="noopener noreferrer">WhatsApp</a>
           <a class="btn btn-quiet btn-social btn-email" href="mailto:khaledhelal312@gmail.com">Email</a>
         </div>
+      </div>
       </div>
     </section>
 
