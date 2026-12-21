@@ -370,9 +370,9 @@
   },
   {
     "slug": "project-24",
-    "folder": "Villa 01",
-    "en": "Villa 01",
-    "ar": "فيلا ٠١",
+    "folder": "Al-Salam Compound Villa Model",
+    "en": "Al-Salam Compound Villa Model",
+    "ar": "نموذج فيلا مجمع السلام",
     "type": "Residential Architecture",
     "typeAr": "عمارة سكنية",
     "images": [
@@ -388,9 +388,9 @@
   },
   {
     "slug": "project-25",
-    "folder": "Villa 02",
-    "en": "Villa 02",
-    "ar": "فيلا ٠٢",
+    "folder": "Al-Muhammadi Villa in Saudi Arabia",
+    "en": "Al-Muhammadi Villa in Saudi Arabia",
+    "ar": "فيلا المحمدي في السعودية",
     "type": "Residential Architecture",
     "typeAr": "عمارة سكنية",
     "images": [
