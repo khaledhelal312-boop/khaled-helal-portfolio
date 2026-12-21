@@ -557,6 +557,12 @@ h1,h2,h3,.brand,.section-head h2,.category-head h3,.viewer-head h2{font-family:"
 .work{padding-top:42px!important}
 .project-category+.project-category{padding-top:28px!important}
 @media(max-width:640px){.work{padding-top:34px!important}.project-category+.project-category{padding-top:22px!important}}
+html,body{background-color:#FAF9F6!important}
+.hero,.work,.about,.contact,.topbar,.topbar::before{background-color:transparent!important;background-image:none!important}
+body{position:relative;isolation:isolate}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:radial-gradient(circle,rgba(62,78,65,.28) .8px,transparent 1.15px);background-size:30px 30px;background-position:0 0;opacity:.55;animation:portfolio-dot-drift 48s linear infinite}
+@keyframes portfolio-dot-drift{to{background-position:60px 60px}}
+@media(prefers-reduced-motion:reduce){body::before{animation:none}}
 </style></head>
 <body>
   <header class="wrap topbar">
