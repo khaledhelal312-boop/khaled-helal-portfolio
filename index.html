@@ -516,6 +516,19 @@ h1,h2,h3,.brand,.section-head h2,.category-head h3,.viewer-head h2{font-family:"
 .work .section-head{align-items:flex-end!important;margin-bottom:38px!important}
 .work .section-head h2{margin:0!important}
 @media(max-width:580px){.hero-copy{margin-top:14px!important}.hero-bio{margin-top:12px!important;padding-top:11px}.projects-grid .work-image{aspect-ratio:1.42!important}}
+</style><style id="hero-four-zone-layout">
+.hero{display:grid!important;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr)!important;grid-template-areas:"name cover" "profile summary"!important;align-items:start!important;gap:24px clamp(28px,4vw,64px)!important;padding-top:16px!important;padding-bottom:64px!important}
+.hero-name{grid-area:name;min-width:0}
+.hero-name h1{margin:0!important;max-width:100%;line-height:.98!important}
+.hero-art{grid-area:cover;align-self:start!important;margin:0!important;height:auto!important;aspect-ratio:1500/640!important}
+.hero-profile{grid-area:profile;min-width:0}
+.hero-summary{grid-area:summary;min-width:0;padding-top:2px}
+.hero-summary .hero-copy{max-width:none!important}
+.hero-profile .hero-meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:18px;padding-top:13px}
+.hero-profile .meta-item{min-width:0}
+.hero-summary .hero-ctas{margin-top:18px!important;gap:8px}
+@media(max-width:850px){.hero{grid-template-columns:minmax(0,1fr)!important;grid-template-areas:"name" "cover" "profile" "summary"!important;gap:22px!important;padding-top:14px!important;padding-bottom:52px!important}.hero-art{width:100%;aspect-ratio:1500/640!important}.hero-profile .hero-meta{max-width:540px}}
+@media(max-width:580px){.hero{gap:18px!important;padding-top:10px!important}.hero-profile .hero-meta{grid-template-columns:1fr 1fr;gap:10px}.hero-summary .hero-ctas{margin-top:15px!important}}
 </style></head>
 <body>
   <header class="wrap topbar">
@@ -530,9 +543,14 @@ h1,h2,h3,.brand,.section-head h2,.category-head h3,.viewer-head h2{font-family:"
 
   <main id="top">
     <section class="wrap hero" id="about">
-      <div>
-        
+      <div class="hero-name">
         <h1 data-en="KHALED <em>HELAL</em>" data-ar="خالد هلال">KHALED <em>HELAL</em></h1>
+      </div>
+      <div class="hero-art" aria-label="Portfolio cover featuring selected landscape and urban design projects">
+        <img src="assets/khaled-portfolio-cover.jpg" alt="Landscape architecture and urban design portfolio collage with portrait of Khaled Helal" loading="eager" fetchpriority="high" decoding="async">
+        <div class="art-note"><strong data-en="Selected works" data-ar="أعمال مختارة">Selected works</strong><span data-en="Landscape architecture & urban design" data-ar="تصميم اللاندسكيب والتصميم الحضري">Landscape architecture &amp; urban design</span></div>
+      </div>
+      <div class="hero-profile">
         <p class="hero-role" data-en="Architect" data-ar="مهندس معماري">Architect</p>
         <p class="hero-specialty" data-en="Architect &amp; Landscape Architect · Landscape Design Specialist" data-ar="مهندس معماري ومهندس لاندسكيب · متخصص في تصميم اللاندسكيب">Architect &amp; Landscape Architect · Landscape Design Specialist</p>
         <p class="career-label" data-en="Career progression" data-ar="المسار المهني">Career progression</p>
@@ -546,6 +564,13 @@ h1,h2,h3,.brand,.section-head h2,.category-head h3,.viewer-head h2{font-family:"
         </div>
         <div class="sce-accreditation"><span class="sce-check" aria-hidden="true">✓</span><span data-en="Saudi Council of Engineers · Accredited" data-ar="معتمد لدى الهيئة السعودية للمهندسين">Saudi Council of Engineers · Accredited</span></div>
         <div class="sce-accreditation education-line"><span class="education-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m2 9 10-6 10 6-10 6L2 9Zm4 3v5c3.5 2.3 8.5 2.3 12 0v-5M22 9v6"/></svg></span><span data-en="Al-Azhar University · Faculty of Engineering · Urban Planning Department · Graduated 2020" data-ar="خريج جامعة الأزهر، كلية الهندسة، قسم التخطيط العمراني، عام 2020.">Al-Azhar University · Faculty of Engineering · Urban Planning Department · Graduated 2020</span></div>
+        <div class="hero-meta">
+          <div class="meta-item"><strong data-en="6+ years" data-ar="أكثر من ٦ سنوات">6+ years</strong><span data-en="Experience" data-ar="خبرة عملية">Experience</span></div>
+          <div class="meta-item"><strong data-en="Egypt → Saudi Arabia" data-ar="من مصر إلى السعودية">Egypt → Saudi Arabia</strong><span data-en="Currently based in Saudi Arabia" data-ar="أقيم وأعمل حاليًا في السعودية">Currently based in Saudi Arabia</span></div>
+          <div class="meta-item"><strong data-en="Design to site" data-ar="من التصميم للموقع">Design to site</strong><span data-en="End-to-end delivery" data-ar="من الفكرة للتنفيذ">End-to-end delivery</span></div>
+        </div>
+      </div>
+      <div class="hero-summary">
         <p class="hero-copy" data-en="From Egypt to Saudi Arabia, where I am currently based, I work toward building a better world. As an architect and landscape architect specializing in landscape design, I collaborate with clients across sectors to create spaces with deeper meaning and purpose. We envision, research, and innovate—designing a brighter future, together." data-ar="من مصر إلى السعودية، حيث أقيم وأعمل حاليًا، أسعى إلى بناء عالم أفضل. بصفتي مهندسًا معماريًا ومهندس لاندسكيب متخصصًا في تصميم اللاندسكيب، أتعاون مع عملائي في مختلف القطاعات لابتكار مساحات تحمل معنى وهدفًا أعمق. نتصور ونبحث ونبتكر، لنصمم معًا مستقبلًا أكثر إشراقًا.">From Egypt to Saudi Arabia, where I am currently based, I work toward building a better world. As an architect and landscape architect specializing in landscape design, I collaborate with clients across sectors to create spaces with deeper meaning and purpose. We envision, research, and innovate—designing a brighter future, together.</p>
         <div class="hero-bio">
           <p data-en="My experience spans architectural and public-realm design, concept development, municipal review, technical office leadership, and field supervision. My career began in Egypt and continues in Saudi Arabia, where I now work with consultant and contractor teams on public parks, streetscapes, civic, residential, and community projects." data-ar="تمتد خبرتي إلى التصميم المعماري والفراغات العامة، وتطوير الأفكار، ومراجعات الجهات، وقيادة المكتب الفني والإشراف الميداني. بدأت مسيرتي المهنية في مصر وأواصل عملي حاليًا في السعودية، ضمن فرق استشارية وفرق مقاولين في مشروعات الحدائق العامة والشوارع والمشروعات الخدمية والسكنية والمجتمعية.">My experience spans architectural and public-realm design, concept development, municipal review, technical office leadership, and field supervision. My career began in Egypt and continues in Saudi Arabia, where I now work with consultant and contractor teams on public parks, streetscapes, civic, residential, and community projects.</p>
@@ -557,20 +582,12 @@ h1,h2,h3,.brand,.section-head h2,.category-head h3,.viewer-head h2{font-family:"
         </div>
         <div class="hero-ctas">
           <a class="btn btn-primary" href="#work"><span data-en="Explore selected work" data-ar="استكشف أعمالي">Explore selected work</span><span class="arrow">↘</span></a>
-          <a class="btn btn-quiet" href="Khaled_Helal_CV.pdf" download><span data-en="Download CV" data-ar="تحميل السيرة الذاتية">Download CV</span><span class="arrow">↓</span></a>          <a class="btn btn-quiet btn-social" href="https://www.linkedin.com/in/khaled-helal-038265195/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a class="btn btn-quiet" href="Khaled_Helal_CV.pdf" download><span data-en="Download CV" data-ar="تحميل السيرة الذاتية">Download CV</span><span class="arrow">↓</span></a>
+          <a class="btn btn-quiet btn-social" href="https://www.linkedin.com/in/khaled-helal-038265195/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
           <a class="btn btn-quiet btn-social" href="https://www.behance.net/khaledhela44d3" target="_blank" rel="noopener noreferrer">Behance</a>
           <a class="btn btn-quiet btn-social" href="https://wa.me/966534608336" target="_blank" rel="noopener noreferrer">WhatsApp</a>
           <a class="btn btn-quiet btn-social btn-email" href="mailto:khaledhelal312@gmail.com">Email</a>
         </div>
-        <div class="hero-meta">
-          <div class="meta-item"><strong data-en="6+ years" data-ar="أكثر من ٦ سنوات">6+ years</strong><span data-en="Experience" data-ar="خبرة عملية">Experience</span></div>
-          <div class="meta-item"><strong data-en="Egypt → Saudi Arabia" data-ar="من مصر إلى السعودية">Egypt → Saudi Arabia</strong><span data-en="Currently based in Saudi Arabia" data-ar="أقيم وأعمل حاليًا في السعودية">Currently based in Saudi Arabia</span></div>
-          <div class="meta-item"><strong data-en="Design to site" data-ar="من التصميم للموقع">Design to site</strong><span data-en="End-to-end delivery" data-ar="من الفكرة للتنفيذ">End-to-end delivery</span></div>
-        </div>
-      </div>
-      <div class="hero-art" aria-label="Portfolio cover featuring selected landscape and urban design projects">
-        <img src="assets/khaled-portfolio-cover.jpg" alt="Landscape architecture and urban design portfolio collage with portrait of Khaled Helal" loading="eager" fetchpriority="high" decoding="async">
-        <div class="art-note"><strong data-en="Selected works" data-ar="أعمال مختارة">Selected works</strong><span data-en="Landscape architecture & urban design" data-ar="تصميم اللاندسكيب والتصميم الحضري">Landscape architecture &amp; urban design</span></div>
       </div>
     </section>
 
