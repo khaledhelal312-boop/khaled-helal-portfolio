@@ -653,17 +653,18 @@ header.topbar{background-color:#F1EEE5!important}
 @media(prefers-reduced-motion:reduce){#scrollProgress span,.viewer-wipe,.viewer-arrow,.viewer-progress-fill,.work-card .work-image,.work-card .work-caption h3,.btn,.contact-links a,.viewer-close,.topbar .lang{transition:none!important;animation:none!important}.viewer-current-image,.viewer-enter-image{transition:transform .22s ease-out!important}.viewer-stage.is-turning .viewer-current-image{transform:translateX(-100%)}.viewer-stage.turn-prev.is-turning .viewer-current-image{transform:translateX(100%)}.viewer-stage.is-turning .viewer-enter-image{transform:translateX(0)}}
 </style><style id="cover-build-animation">
 .hero-art{isolation:isolate}
-.hero-art>img.hero-cover-default{position:relative;z-index:0;opacity:0;animation:cover-base-reveal .28s 3.18s ease-out forwards}
-.hero-art .cover-build{position:absolute;inset:0;z-index:2;overflow:hidden;pointer-events:none;perspective:900px;animation:cover-build-hide .34s 3.18s ease forwards}
-.hero-art .cover-piece{position:absolute;inset:0;display:block;background-image:url('assets/khaled-portfolio-cover.jpg');background-position:center;background-size:cover;background-repeat:no-repeat;opacity:0;transform:translate3d(106%,2%,48px) rotateY(-38deg) rotateZ(2deg) scale(.88);transform-origin:right center;will-change:transform,opacity;animation:cover-piece-arrive .88s cubic-bezier(.22,.61,.36,1) var(--piece-delay) both}
-.hero-art>img.hero-cover-final{position:absolute;inset:0;z-index:3;width:100%;height:100%;object-fit:cover;object-position:center;filter:none!important;opacity:0;pointer-events:none;animation:cover-final-color 1s cubic-bezier(.22,.61,.36,1) 4s forwards}
+.hero-art>img.hero-cover-default{display:none!important;opacity:0!important;animation:none!important}
+.hero-art .cover-build{position:absolute;inset:0;z-index:2;overflow:hidden;pointer-events:none;perspective:900px;filter:grayscale(1)}
+.hero-art .cover-piece{position:absolute;inset:0;display:block;background-image:url('assets/khaled-portfolio-cover.jpg');background-position:center;background-size:cover;background-repeat:no-repeat;opacity:0;transform:translate3d(106%,2%,48px) rotateY(-38deg) rotateZ(2deg) scale(.88);transform-origin:right center;will-change:transform,opacity;animation:cover-piece-arrive .6s cubic-bezier(.22,.61,.36,1) var(--piece-delay) both}
+.hero-art>img.hero-cover-final{position:absolute;inset:0;z-index:3;display:block!important;width:100%;height:100%;object-fit:cover;object-position:center;filter:none!important;opacity:1;clip-path:circle(0% at 50% 50%);pointer-events:none;animation:cover-color-radial 1.6s cubic-bezier(.2,.7,.2,1) 2s both}
+@media(prefers-reduced-motion:reduce){.hero-art .cover-piece{animation:cover-piece-arrive .6s cubic-bezier(.22,.61,.36,1) var(--piece-delay) both!important}.hero-art>img.hero-cover-final{animation:cover-color-radial 1.6s cubic-bezier(.2,.7,.2,1) 2s both!important}}
 .hero-art>.art-note{z-index:4}
 @keyframes cover-piece-arrive{0%{opacity:0;transform:translate3d(106%,2%,48px) rotateY(-38deg) rotateZ(2deg) scale(.88)}76%{opacity:1;transform:translate3d(-1%,0,0) rotateY(2deg) rotateZ(-.3deg) scale(1.005)}100%{opacity:1;transform:none}}
+@keyframes cover-color-radial{from{clip-path:circle(0% at 50% 50%)}to{clip-path:circle(150% at 50% 50%)}}
 @keyframes cover-base-reveal{to{opacity:1}}
 @keyframes cover-build-hide{to{opacity:0;visibility:hidden}}
 @keyframes cover-final-color{to{opacity:1}}
-@keyframes cover-piece-reduced{0%{opacity:0;transform:translate3d(54%,1%,28px) rotateY(-18deg) scale(.94)}75%{opacity:1;transform:translate3d(-.6%,0,0) rotateY(1deg) scale(1.01)}100%{opacity:1;transform:none}}
-@media(prefers-reduced-motion:reduce){.hero-art>img.hero-cover-default{animation:cover-base-reveal .28s 3s ease-out forwards!important}.hero-art .cover-build{animation:cover-build-hide .34s 3s ease forwards!important}.hero-art .cover-piece{transform:translate3d(54%,1%,28px) rotateY(-18deg) scale(.94)!important;animation:cover-piece-reduced .65s cubic-bezier(.22,.61,.36,1) var(--piece-delay) both!important}.hero-art>img.hero-cover-final{animation:cover-final-color 1s cubic-bezier(.22,.61,.36,1) 4s forwards!important}}
+@keyframes cover-piece-reduced{0%{opacity:0;transform:translate3d(106%,2%,48px) rotateY(-38deg) rotateZ(2deg) scale(.88)}75%{opacity:1;transform:translate3d(-1%,0,0) rotateY(2deg) rotateZ(-.3deg) scale(1.005)}100%{opacity:1;transform:none}}
 </style></head>
 <body>
   <div id="scrollProgress" aria-hidden="true"><span></span></div>
@@ -708,16 +709,16 @@ header.topbar{background-color:#F1EEE5!important}
       <div class="hero-art" aria-label="Portfolio cover featuring selected landscape and urban design projects">
         <img class="hero-cover-default" src="assets/khaled-portfolio-cover.jpg" alt="Landscape architecture and urban design portfolio collage with portrait of Khaled Helal" loading="eager" fetchpriority="high" decoding="async">
         <div class="cover-build" aria-hidden="true">
-          <span class="cover-piece" style="--piece-delay:1.5s;clip-path:polygon(58.5% 0,75% 0,75% 40%,58.5% 40%)"></span>
-          <span class="cover-piece" style="--piece-delay:0.75s;clip-path:polygon(33% 0,58.5% 0,58.5% 40%,33% 40%)"></span>
+          <span class="cover-piece" style="--piece-delay:0.9333s;clip-path:polygon(58.5% 0,75% 0,75% 40%,58.5% 40%)"></span>
+          <span class="cover-piece" style="--piece-delay:0.4667s;clip-path:polygon(33% 0,58.5% 0,58.5% 40%,33% 40%)"></span>
           <span class="cover-piece" style="--piece-delay:0s;clip-path:polygon(0 0,33% 0,33% 40%,0 40%)"></span>
-          <span class="cover-piece" style="--piece-delay:1.75s;clip-path:polygon(52.5% 40%,75% 40%,75% 70%,52.5% 70%)"></span>
-          <span class="cover-piece" style="--piece-delay:1s;clip-path:polygon(25.5% 40%,52.5% 40%,52.5% 70%,25.5% 70%)"></span>
-          <span class="cover-piece" style="--piece-delay:0.25s;clip-path:polygon(0 40%,25.5% 40%,25.5% 70%,0 70%)"></span>
-          <span class="cover-piece" style="--piece-delay:2s;clip-path:polygon(50.5% 70%,75% 70%,75% 100%,50.5% 100%)"></span>
-          <span class="cover-piece" style="--piece-delay:1.25s;clip-path:polygon(25.5% 70%,50.5% 70%,50.5% 100%,25.5% 100%)"></span>
-          <span class="cover-piece" style="--piece-delay:0.5s;clip-path:polygon(0 70%,25.5% 70%,25.5% 100%,0 100%)"></span>
-          <span class="cover-piece" style="--piece-delay:2.25s;clip-path:polygon(75% 0,100% 0,100% 100%,75% 100%)"></span>
+          <span class="cover-piece" style="--piece-delay:1.0889s;clip-path:polygon(52.5% 40%,75% 40%,75% 70%,52.5% 70%)"></span>
+          <span class="cover-piece" style="--piece-delay:0.6222s;clip-path:polygon(25.5% 40%,52.5% 40%,52.5% 70%,25.5% 70%)"></span>
+          <span class="cover-piece" style="--piece-delay:0.1556s;clip-path:polygon(0 40%,25.5% 40%,25.5% 70%,0 70%)"></span>
+          <span class="cover-piece" style="--piece-delay:1.2444s;clip-path:polygon(50.5% 70%,75% 70%,75% 100%,50.5% 100%)"></span>
+          <span class="cover-piece" style="--piece-delay:0.7778s;clip-path:polygon(25.5% 70%,50.5% 70%,50.5% 100%,25.5% 100%)"></span>
+          <span class="cover-piece" style="--piece-delay:0.3111s;clip-path:polygon(0 70%,25.5% 70%,25.5% 100%,0 100%)"></span>
+          <span class="cover-piece" style="--piece-delay:1.4s;clip-path:polygon(75% 0,100% 0,100% 100%,75% 100%)"></span>
         </div>
         <img class="hero-cover-final" src="assets/khaled-portfolio-cover-hover.jpeg" alt="" aria-hidden="true" loading="eager" decoding="async">
         <div class="art-note"><strong data-en="Selected works" data-ar="أعمال مختارة">Selected works</strong><span data-en="Landscape architecture & urban design" data-ar="تصميم اللاندسكيب والتصميم الحضري">Landscape architecture &amp; urban design</span></div>
