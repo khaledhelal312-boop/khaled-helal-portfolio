@@ -651,6 +651,19 @@ header.topbar{background-color:#F1EEE5!important}
 .btn:hover,.contact-links a:hover{transform:translateY(-2px)}
 @media(max-width:640px){.viewer-stage{height:clamp(260px,62vh,480px);min-height:260px}.viewer-arrow{width:42px;height:42px}.viewer-prev{left:10px}.viewer-next{right:10px}.viewer-stage-mark{right:10px;top:10px}.viewer-rail{gap:10px}.viewer-image-label{font-size:8px}}
 @media(prefers-reduced-motion:reduce){#scrollProgress span,.viewer-wipe,.viewer-arrow,.viewer-progress-fill,.work-card .work-image,.work-card .work-caption h3,.btn,.contact-links a,.viewer-close,.topbar .lang{transition:none!important;animation:none!important}.viewer-current-image,.viewer-enter-image{transition:transform .22s ease-out!important}.viewer-stage.is-turning .viewer-current-image{transform:translateX(-100%)}.viewer-stage.turn-prev.is-turning .viewer-current-image{transform:translateX(100%)}.viewer-stage.is-turning .viewer-enter-image{transform:translateX(0)}}
+</style><style id="cover-build-animation">
+.hero-art{isolation:isolate}
+.hero-art>img.hero-cover-default{position:relative;z-index:0;opacity:0;animation:cover-base-reveal .28s 3.08s ease-out forwards}
+.hero-art .cover-build{position:absolute;inset:0;z-index:2;overflow:hidden;pointer-events:none;perspective:900px;animation:cover-build-hide .34s 3.08s ease forwards}
+.hero-art .cover-piece{position:absolute;inset:0;display:block;background-image:url('assets/khaled-portfolio-cover.jpg');background-position:center;background-size:cover;background-repeat:no-repeat;opacity:0;transform:translate3d(106%,2%,48px) rotateY(-38deg) rotateZ(2deg) scale(.88);transform-origin:right center;will-change:transform,opacity;animation:cover-piece-arrive .88s cubic-bezier(.22,.61,.36,1) var(--piece-delay) both}
+.hero-art>img.hero-cover-final{position:absolute;inset:0;z-index:3;width:100%;height:100%;object-fit:cover;object-position:center;filter:none!important;opacity:0;pointer-events:none;animation:cover-final-color 1s cubic-bezier(.22,.61,.36,1) 4s forwards}
+.hero-art>.art-note{z-index:4}
+@keyframes cover-piece-arrive{0%{opacity:0;transform:translate3d(106%,2%,48px) rotateY(-38deg) rotateZ(2deg) scale(.88)}76%{opacity:1;transform:translate3d(-1%,0,0) rotateY(2deg) rotateZ(-.3deg) scale(1.005)}100%{opacity:1;transform:none}}
+@keyframes cover-base-reveal{to{opacity:1}}
+@keyframes cover-build-hide{to{opacity:0;visibility:hidden}}
+@keyframes cover-final-color{to{opacity:1}}
+@keyframes cover-piece-fade{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.hero-art>img.hero-cover-default{animation:cover-base-reveal .28s 2.55s ease-out forwards!important}.hero-art .cover-build{animation:cover-build-hide .34s 2.55s ease forwards!important}.hero-art .cover-piece{transform:none!important;animation:cover-piece-fade .22s ease var(--piece-delay) both!important}.hero-art>img.hero-cover-final{animation:cover-final-color 1s cubic-bezier(.22,.61,.36,1) 4s forwards!important}}
 </style></head>
 <body>
   <div id="scrollProgress" aria-hidden="true"><span></span></div>
@@ -693,7 +706,20 @@ header.topbar{background-color:#F1EEE5!important}
       </div>
       <div class="hero-right">
       <div class="hero-art" aria-label="Portfolio cover featuring selected landscape and urban design projects">
-        <img src="assets/khaled-portfolio-cover.jpg" alt="Landscape architecture and urban design portfolio collage with portrait of Khaled Helal" loading="eager" fetchpriority="high" decoding="async">
+        <img class="hero-cover-default" src="assets/khaled-portfolio-cover.jpg" alt="Landscape architecture and urban design portfolio collage with portrait of Khaled Helal" loading="eager" fetchpriority="high" decoding="async">
+        <div class="cover-build" aria-hidden="true">
+          <span class="cover-piece" style="--piece-delay:0s;clip-path:polygon(58.5% 0,75% 0,75% 40%,58.5% 40%)"></span>
+          <span class="cover-piece" style="--piece-delay:.25s;clip-path:polygon(33% 0,58.5% 0,58.5% 40%,33% 40%)"></span>
+          <span class="cover-piece" style="--piece-delay:.5s;clip-path:polygon(0 0,33% 0,33% 40%,0 40%)"></span>
+          <span class="cover-piece" style="--piece-delay:1.25s;clip-path:polygon(52.5% 40%,75% 40%,75% 70%,52.5% 70%)"></span>
+          <span class="cover-piece" style="--piece-delay:1s;clip-path:polygon(25.5% 40%,52.5% 40%,52.5% 70%,25.5% 70%)"></span>
+          <span class="cover-piece" style="--piece-delay:1.25s;clip-path:polygon(0 40%,25.5% 40%,25.5% 70%,0 70%)"></span>
+          <span class="cover-piece" style="--piece-delay:1.5s;clip-path:polygon(50.5% 70%,75% 70%,75% 100%,50.5% 100%)"></span>
+          <span class="cover-piece" style="--piece-delay:1.75s;clip-path:polygon(25.5% 70%,50.5% 70%,50.5% 100%,25.5% 100%)"></span>
+          <span class="cover-piece" style="--piece-delay:2s;clip-path:polygon(0 70%,25.5% 70%,25.5% 100%,0 100%)"></span>
+          <span class="cover-piece" style="--piece-delay:2.25s;clip-path:polygon(75% 0,100% 0,100% 100%,75% 100%)"></span>
+        </div>
+        <img class="hero-cover-final" src="assets/khaled-portfolio-cover-hover.jpeg" alt="" aria-hidden="true" loading="eager" decoding="async">
         <div class="art-note"><strong data-en="Selected works" data-ar="أعمال مختارة">Selected works</strong><span data-en="Landscape architecture & urban design" data-ar="تصميم اللاندسكيب والتصميم الحضري">Landscape architecture &amp; urban design</span></div>
       </div>
       <div class="hero-summary">
@@ -903,5 +929,3 @@ header.topbar{background-color:#F1EEE5!important}
 
 </body>
 </html>
-
-
