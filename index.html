@@ -560,9 +560,15 @@ h1,h2,h3,.brand,.section-head h2,.category-head h3,.viewer-head h2{font-family:"
 html,body{background-color:#FAF9F6!important}
 .hero,.work,.about,.contact,.topbar,.topbar::before{background-color:transparent!important;background-image:none!important}
 body{position:relative;isolation:isolate}
-body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:radial-gradient(circle,rgba(62,78,65,.38) 1px,transparent 1.35px);background-size:30px 30px;background-position:var(--dot-x,0px) var(--dot-y,0px);opacity:0;transition:opacity .2s ease}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:radial-gradient(circle,rgba(62,78,65,.62) 1.8px,transparent 2.4px);background-size:20px 20px;background-position:0 0;-webkit-mask-image:radial-gradient(circle 2.5cm at var(--cursor-x,-100px) var(--cursor-y,-100px),#000 0,transparent 2.5cm);mask-image:radial-gradient(circle 2.5cm at var(--cursor-x,-100px) var(--cursor-y,-100px),#000 0,transparent 2.5cm);-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;opacity:0;transition:opacity .12s ease}
 body.dots-visible::before{opacity:.65}
 @media(hover:none){body::before{display:none}}
+#planCursor{position:fixed;left:0;top:0;z-index:10000;width:30px;height:30px;display:grid;place-items:center;pointer-events:none;opacity:0;transform:translate3d(var(--cursor-x,-80px),var(--cursor-y,-80px),0) translate(-50%,-50%);transition:opacity .12s ease}
+#planCursor::before,#planCursor::after{content:"";position:absolute;background:#4F6B4A}
+#planCursor::before{width:30px;height:1.5px}#planCursor::after{width:1.5px;height:30px}
+#planCursor span{position:relative;width:10px;height:10px;border:1.5px solid #4F6B4A;border-radius:50%;background:#FAF9F6}
+body.plan-cursor-visible,body.plan-cursor-visible *{cursor:none!important}body.plan-cursor-visible #planCursor{opacity:.96}
+@media(hover:none){#planCursor{display:none}}
 </style><style id="hero-third-two-thirds-layout">
 @media(min-width:1101px){
   .hero{grid-template-columns:minmax(0,1fr) minmax(0,2fr)!important;gap:clamp(28px,3vw,46px)!important}
@@ -668,6 +674,7 @@ header.topbar{background-color:#F1EEE5!important}
 </style></head>
 <body>
   <div id="scrollProgress" aria-hidden="true"><span></span></div>
+  <div id="planCursor" aria-hidden="true"><span></span></div>
   <header class="wrap topbar">
     <a class="brand" href="#top" aria-label="Khaled Helal home"><span>Khaled Helal</span></a>
     <nav class="nav" aria-label="Primary navigation">
@@ -916,13 +923,16 @@ header.topbar{background-color:#F1EEE5!important}
         if (event.pointerType !== 'mouse') return;
         const target = event.target instanceof Element ? event.target : null;
         const overContent = !!target?.closest(contentTargets);
+        document.body.classList.add('plan-cursor-visible');
+        document.body.style.setProperty('--cursor-x', `${event.clientX}px`);
+        document.body.style.setProperty('--cursor-y', `${event.clientY}px`);
         document.body.classList.toggle('dots-visible', !overContent);
         if (!overContent) {
-          document.body.style.setProperty('--dot-x', `${-(event.clientX % 30)}px`);
-          document.body.style.setProperty('--dot-y', `${-(event.clientY % 30)}px`);
+          document.body.style.setProperty('--cursor-x', `${event.clientX}px`);
+          document.body.style.setProperty('--cursor-y', `${event.clientY}px`);
         }
       });
-      const hideDots = () => document.body.classList.remove('dots-visible');
+      const hideDots = () => document.body.classList.remove('dots-visible', 'plan-cursor-visible');
       window.addEventListener('blur', hideDots);
       document.addEventListener('pointerout', (event) => { if (!event.relatedTarget) hideDots(); });
     })();
