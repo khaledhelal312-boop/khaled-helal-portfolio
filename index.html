@@ -671,6 +671,21 @@ header.topbar{background-color:#F1EEE5!important}
 @keyframes cover-build-hide{to{opacity:0;visibility:hidden}}
 @keyframes cover-final-color{to{opacity:1}}
 @keyframes cover-piece-reduced{0%{opacity:0;transform:translate3d(106%,2%,48px) rotateY(-38deg) rotateZ(2deg) scale(.88)}75%{opacity:1;transform:translate3d(-1%,0,0) rotateY(2deg) rotateZ(-.3deg) scale(1.005)}100%{opacity:1;transform:none}}
+</style><style id="hero-actions-alignment">.hero-summary .hero-ctas{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:stretch;gap:8px;width:100%;box-sizing:border-box}.hero-summary .hero-ctas .btn{flex:1 1 auto;white-space:nowrap;min-width:0}.hero-summary .hero-ctas .btn-social{padding-inline:12px}@media(max-width:580px){.hero-summary .hero-ctas .btn{flex:1 1 auto}}</style><style id="cursor-detail">
+#planCursor{width:38px;height:38px}
+#planCursor::before,#planCursor::after{background:none}
+#planCursor::before{width:38px;height:1.5px;background:linear-gradient(to right,#4F6B4A 0 calc(50% - 9px),transparent calc(50% - 9px) calc(50% + 9px),#4F6B4A calc(50% + 9px) 100%)}
+#planCursor::after{width:1.5px;height:38px;background:linear-gradient(to bottom,#4F6B4A 0 calc(50% - 9px),transparent calc(50% - 9px) calc(50% + 9px),#4F6B4A calc(50% + 9px) 100%)}
+#planCursor span{width:18px;height:18px;box-sizing:border-box;z-index:1;display:grid;place-items:center}
+#planCursor span::after{content:"";width:4px;height:4px;border-radius:50%;background:#4F6B4A;transform:translate(var(--dot-x,0px),var(--dot-y,0px))}
+</style><style id="cover-project-interaction">
+.cover-project-links{position:absolute;inset:0;z-index:5;pointer-events:none;visibility:hidden;animation:cover-links-ready 0s 3.65s forwards}
+@keyframes cover-links-ready{to{visibility:visible}}
+.cover-project-link{position:absolute;display:block;border:0;padding:0;background:transparent;overflow:hidden;pointer-events:auto;cursor:pointer;border-radius:0}
+.cover-project-link .cover-project-zoom{position:absolute;inset:0;background-image:url('assets/khaled-portfolio-cover-hover.jpeg');background-repeat:no-repeat;opacity:0;transform:scale(1);transition:transform .4s cubic-bezier(.2,.7,.2,1),opacity .22s ease;pointer-events:none}
+.cover-project-link:hover .cover-project-zoom,.cover-project-link:focus-visible .cover-project-zoom{opacity:1;transform:scale(1.045)}
+.cover-project-link:focus-visible{outline:2px solid #4F6B4A;outline-offset:-3px}
+@media(prefers-reduced-motion:reduce){.cover-project-link .cover-project-zoom{transition:none}}
 </style></head>
 <body>
   <div id="scrollProgress" aria-hidden="true"><span></span></div>
@@ -839,6 +854,7 @@ header.topbar{background-color:#F1EEE5!important}
       const description = project.descriptionEn ? '<p class="viewer-description" dir="auto">' + esc(language === 'en' ? project.descriptionEn : project.descriptionAr) + '</p>' : '';
       projectViewer.innerHTML = '<div class="viewer-shell"><button class="viewer-close" type="button" aria-label="' + (language === 'en' ? 'Close project' : 'إغلاق المشروع') + '">×</button><header class="viewer-head"><p class="viewer-kicker">' + (language === 'en' ? (project.descriptionEn ? 'Construction supervision' : 'Full design · A to Z') : (project.descriptionAr ? 'الإشراف على التنفيذ' : 'التصميم بالكامل')) + '</p><h2 data-en="' + esc(project.en) + '" data-ar="' + esc(project.ar) + '">' + esc(title) + '</h2><p data-en="' + esc(project.type) + '" data-ar="' + esc(project.typeAr) + '">' + esc(type) + '</p>' + description + '</header><div class="viewer-gallery" aria-label="' + (language === 'en' ? 'Project images' : 'صور المشروع') + '"><div class="viewer-stage"><img class="viewer-slide-image viewer-current-image" src="' + project.images[0] + '" alt="' + esc(title) + ' — 01" decoding="async"><img class="viewer-slide-image viewer-enter-image" alt="" aria-hidden="true" decoding="async"><span class="viewer-wipe" aria-hidden="true"></span><button class="viewer-arrow viewer-prev" type="button" aria-label="' + (language === 'en' ? 'Previous image' : 'الصورة السابقة') + '"><span>←</span></button><button class="viewer-arrow viewer-next" type="button" aria-label="' + (language === 'en' ? 'Next image' : 'الصورة التالية') + '"><span>→</span></button><span class="viewer-stage-mark" aria-hidden="true">KH / ' + esc(project.slug.toUpperCase()) + '</span></div><div class="viewer-rail"><span class="viewer-counter" aria-live="polite"><b>01</b><i> / ' + String(project.images.length).padStart(2, '0') + '</i></span><div class="viewer-progress-track" aria-hidden="true"><span class="viewer-progress-fill" style="transform:scaleX(' + (1 / project.images.length) + ')"></span></div><span class="viewer-image-label">' + (language === 'en' ? 'Project image' : 'صورة المشروع') + '</span></div></div></div>';
       projectViewer.showModal();
+      projectViewer.append(document.getElementById('planCursor'));
       projectViewer.querySelector('.viewer-close').addEventListener('click', () => projectViewer.close());
       let imageIndex = 0;
       let transitionTimer;
@@ -905,6 +921,7 @@ header.topbar{background-color:#F1EEE5!important}
     }
     renderProjects();
     projectGrid.addEventListener('click', (event) => { const card = event.target.closest('[data-project-index]'); if (card) openProject(Number(card.dataset.projectIndex)); });
+    projectViewer.addEventListener('close', () => { document.body.append(document.getElementById('planCursor')); });
     projectViewer.addEventListener('click', (event) => { if (event.target === projectViewer) projectViewer.close(); });
     toggle.addEventListener('click', () => { setLanguage(language === 'en' ? 'ar' : 'en'); renderProjects(); });
     document.getElementById('year').textContent = new Date().getFullYear();
@@ -938,5 +955,73 @@ header.topbar{background-color:#F1EEE5!important}
     })();
   </script>
 
-</body>
+<script id="cursor-dot-follow">
+(() => {
+  const cursor = document.getElementById('planCursor');
+  let mouseX = 0, mouseY = 0, dotX = 0, dotY = 0, frame = 0, active = false;
+  function moveDot() {
+    frame = 0;
+    if (!active) return;
+    dotX += (mouseX - dotX) * .22;
+    dotY += (mouseY - dotY) * .22;
+    let x = dotX - mouseX, y = dotY - mouseY;
+    const distance = Math.hypot(x, y);
+    if (distance > 28) { x *= 28 / distance; y *= 28 / distance; }
+    cursor.style.setProperty('--dot-x', x + 'px');
+    cursor.style.setProperty('--dot-y', y + 'px');
+    if (distance > .05) frame = requestAnimationFrame(moveDot);
+    else {
+      dotX = mouseX; dotY = mouseY;
+      cursor.style.setProperty('--dot-x', '0px');
+      cursor.style.setProperty('--dot-y', '0px');
+    }
+  }
+  function reset() {
+    active = false;
+    if (frame) cancelAnimationFrame(frame);
+    frame = 0;
+    cursor.style.setProperty('--dot-x', '0px');
+    cursor.style.setProperty('--dot-y', '0px');
+  }
+  document.addEventListener('pointermove', event => {
+    if (event.pointerType !== 'mouse') return;
+    mouseX = event.clientX; mouseY = event.clientY;
+    if (!active) { dotX = mouseX; dotY = mouseY; active = true; }
+    if (!frame) frame = requestAnimationFrame(moveDot);
+  });
+  window.addEventListener('blur', reset);
+  document.addEventListener('pointerout', event => { if (!event.relatedTarget) reset(); });
+})();
+</script><script id="cover-project-links-script">
+(() => {
+  const art = document.querySelector('.hero-art');
+  const links = document.createElement('div');
+  links.className = 'cover-project-links';
+  // Coordinates match the existing cover pieces, in percent of the collage.
+  const tiles = [
+    ['project-22',0,0,33,40], ['project-11',33,0,25.5,40], ['project-06',58.5,0,16.5,40],
+    ['project-04',0,40,25.5,30], ['project-03',25.5,40,27,30], ['project-21',52.5,40,22.5,30],
+    ['project-15',0,70,25.5,30], ['project-19',25.5,70,25,30], ['project-17',50.5,70,24.5,30]
+  ];
+  tiles.forEach(([slug, x, y, w, h]) => {
+    const index = projects.findIndex(project => project.slug === slug);
+    if (index < 0) return;
+    const project = projects[index];
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'cover-project-link';
+    button.setAttribute('aria-label', project.en + ' / ' + project.ar);
+    Object.assign(button.style, {left:x+'%',top:y+'%',width:w+'%',height:h+'%'});
+    const zoom = document.createElement('span');
+    zoom.className = 'cover-project-zoom';
+    zoom.setAttribute('aria-hidden','true');
+    zoom.style.backgroundSize = (10000/w)+'% '+(10000/h)+'%';
+    zoom.style.backgroundPosition = (100*x/(100-w))+'% '+(100*y/(100-h))+'%';
+    button.append(zoom);
+    button.addEventListener('click', () => openProject(index));
+    links.append(button);
+  });
+  art.append(links);
+})();
+</script></body>
 </html>
